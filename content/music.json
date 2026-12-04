@@ -19,28 +19,6 @@
       "cat": "Compositions",
       "tool": "Ableton Live",
       "date": "2026-11-12"
-    },
-    {
-      "title": "Vinyl Corner",
-      "desc": "My record player setup and favourite records.",
-      "cat": "Gear",
-      "tool": "Turntable",
-      "date": "2026-09-25",
-      "img": ""
-    },
-    {
-      "title": "Sound FX Pack",
-      "desc": "Sound effects recorded for my animations.",
-      "cat": "Sound Design",
-      "tool": "Audacity",
-      "date": "2026-08-08"
-    },
-    {
-      "title": "Baltic Waves",
-      "desc": "An ambient track built around sea recordings.",
-      "cat": "Compositions",
-      "tool": "Ableton Live",
-      "date": "2026-06-02"
     }
   ],
   "about": {
@@ -54,14 +32,15 @@
     },
     {
       "name": "Audacity",
-      "icon": "mic",
-      "img": "/images/icons/audacity.svg"
+      "img": "/images/icons/audacity.svg",
+      "icon": "mic"
     },
     {
       "name": "MIDI Keyboard",
       "icon": "music"
     }
   ],
+  "panelImg": {},
   "sampleNote": "Projects, tools and texts on this page are placeholders – replace them with your own.",
   "perPage": 8
 }
