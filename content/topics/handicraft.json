@@ -14,12 +14,36 @@
   ],
   "projects": [
     {
-      "title": "Restored Hand Plane",
-      "desc": "An old plane cleaned, sharpened and back in use.",
-      "cat": "Restoration",
+      "title": "Bar",
+      "desc": "",
+      "cat": "Woodwork",
       "tool": "Hand tools",
-      "date": "2026-10-30",
-      "img": ""
+      "date": "",
+      "img": "/images/sk-rmbillede-2026-12-04-213702.jpg"
+    },
+    {
+      "title": "Coffee table",
+      "cat": "Woodwork",
+      "date": "",
+      "img": "/images/sk-rmbillede-2026-12-04-213524.jpg"
+    },
+    {
+      "title": "Bar",
+      "cat": "Woodwork",
+      "date": "",
+      "img": "/images/517312126-10162985439312829-1881485124550314395-n.jpg"
+    },
+    {
+      "title": "Computer desk",
+      "cat": "Woodwork",
+      "date": "",
+      "img": "/images/516352511-10162985439302829-337864211293245976-n.jpg"
+    },
+    {
+      "title": "Sunroom",
+      "cat": "Woodwork",
+      "date": "",
+      "img": "/images/516398848-10162985363557829-7196067730946962991-n.jpg"
     }
   ],
   "about": {
