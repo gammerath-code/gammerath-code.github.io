@@ -14,33 +14,26 @@
   ],
   "projects": [
     {
-      "title": "Portrait Study",
+      "title": "Grace Kelly",
       "desc": "A pencil portrait study.",
       "cat": "Portraits",
       "tool": "Pencil",
-      "date": "2026-11-08",
-      "img": ""
+      "date": "",
+      "img": "/images/drawings/516405584-10162985366087829-8279641858738598039-n.jpg"
     },
     {
-      "title": "Lighthouse Sketch",
-      "desc": "A quick ink sketch on location.",
-      "cat": "Ink",
-      "tool": "Fineliner",
-      "date": "2026-09-30"
-    },
-    {
-      "title": "Robot Concept",
-      "desc": "The first sketch for the Robot Buddy 3D model.",
-      "cat": "Digital",
-      "tool": "Krita",
-      "date": "2026-08-17"
-    },
-    {
-      "title": "Old Town Street",
-      "desc": "A street scene in pencil.",
-      "cat": "Pencil",
+      "title": "Paul Newman",
+      "cat": "Portraits",
       "tool": "Pencil",
-      "date": "2026-06-09"
+      "date": "",
+      "img": "/images/drawings/516348181-10162985366092829-3732967384023196759-n.jpg"
+    },
+    {
+      "title": "Nanna Dam",
+      "cat": "Potraits",
+      "tool": "Pencil",
+      "date": "",
+      "img": "/images/drawings/468209516-10162002683692829-8522681887876800961-n.jpg"
     }
   ],
   "about": {
@@ -58,10 +51,11 @@
     },
     {
       "name": "Krita",
-      "icon": "feather",
-      "img": "/images/icons/krita.svg"
+      "img": "/images/icons/krita.svg",
+      "icon": "feather"
     }
   ],
+  "panelImg": {},
   "sampleNote": "Projects, tools and texts on this page are placeholders – replace them with your own.",
   "perPage": 8
 }
