@@ -19,27 +19,6 @@
       "cat": "Desktop",
       "tool": "C#",
       "date": "2026-11-20"
-    },
-    {
-      "title": "Pega Vision Website",
-      "desc": "This website, built with plain HTML, CSS and JavaScript.",
-      "cat": "Web",
-      "tool": "JavaScript",
-      "date": "2026-12-04"
-    },
-    {
-      "title": "Render Queue Helper",
-      "desc": "A small script that batches 3D renders overnight.",
-      "cat": "Tools & Scripts",
-      "tool": "Python",
-      "date": "2026-09-10"
-    },
-    {
-      "title": "Bornholm Weather",
-      "desc": "A tiny weather app for the island.",
-      "cat": "Mobile",
-      "tool": "JavaScript",
-      "date": "2026-07-01"
     }
   ],
   "about": {
@@ -57,15 +36,16 @@
     },
     {
       "name": "Python",
-      "icon": "terminal",
-      "img": "/images/icons/python.svg"
+      "img": "/images/icons/python.svg",
+      "icon": "terminal"
     },
     {
       "name": "JavaScript",
-      "icon": "zap",
-      "img": "/images/icons/javascript.svg"
+      "img": "/images/icons/javascript.svg",
+      "icon": "zap"
     }
   ],
+  "panelImg": {},
   "sampleNote": "Projects, tools and texts on this page are placeholders – replace them with your own.",
   "perPage": 8
 }
