@@ -20,27 +20,6 @@
       "tool": "Hand tools",
       "date": "2026-10-30",
       "img": ""
-    },
-    {
-      "title": "Oak Wall Shelf",
-      "desc": "A simple shelf with hidden mounting.",
-      "cat": "Woodwork",
-      "tool": "Hand tools",
-      "date": "2026-09-12"
-    },
-    {
-      "title": "Workshop LED Lighting",
-      "desc": "Brighter, warmer light over the workbench.",
-      "cat": "Electronics",
-      "tool": "Soldering iron",
-      "date": "2026-08-04"
-    },
-    {
-      "title": "Bird House",
-      "desc": "A bird house for the garden.",
-      "cat": "Home",
-      "tool": "Hand tools",
-      "date": "2026-04-22"
     }
   ],
   "about": {
@@ -65,6 +44,7 @@
       "icon": "zap"
     }
   ],
+  "panelImg": {},
   "sampleNote": "Projects, tools and texts on this page are placeholders – replace them with your own.",
   "perPage": 8
 }
