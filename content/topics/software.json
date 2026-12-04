@@ -14,11 +14,12 @@
   ],
   "projects": [
     {
-      "title": "FileRaptor 1.0",
-      "desc": "Version 1.0 is ready for testing.",
+      "title": "FileRaptor 1.1.0",
+      "desc": "Version 1.1.0 is ready for testing.",
       "cat": "Desktop",
       "tool": "C#",
-      "date": "2026-11-20"
+      "date": "",
+      "img": "/images/filreatpr.jpg"
     }
   ],
   "about": {
