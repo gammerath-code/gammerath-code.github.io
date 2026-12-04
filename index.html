@@ -24,13 +24,10 @@
 </style>
 <div class="wrap wide layout">
 <main class="content" id="home">
+  <!-- Texts, tiles, news and pictures for this page are in content/home.json -->
   <section class="banner home" aria-label="Welcome">
-    <div class="bg" style="background-image:url('images/home/portrait.jpg')" role="img" aria-label="Per Gammerath"></div>
-    <div class="txt">
-      <h1>Welcome to my <span>creative</span> <span class="ul">universe!</span></h1>
-      <p>I'm <strong>Per Gammerath</strong> – a creative soul, graphic designer, 3D artist and DIY enthusiast. Here you'll find a mix of projects, ideas and inspiration.</p>
-      <a class="btn" href="about.html">Learn more about me <svg class="ico"><use href="#i-arrow"/></svg></a>
-    </div>
+    <div class="bg" id="homeBg" role="img" aria-label="Per Gammerath"></div>
+    <div class="txt" id="homeTxt"></div>
   </section>
 
 <!-- ===================== TOPIC TILES ===================== -->
@@ -56,7 +53,7 @@
 
 <!-- ===================== RIGHT INFO PANEL ===================== -->
   <aside class="info">
-      <p class="quote">“Create<br>Explore<br>Enjoy!”</p>
+      <p class="quote" id="quote"></p>
       <hr>
       <div>
         <h2>Latest News</h2>
@@ -70,38 +67,35 @@
 <script src="js/site.js"></script>
 <script>
 {
-  const {NAV, esc, icon, fmtDate} = PV;
+  const {NAV, esc, icon, fmtDate, src, url, fmt} = PV;
+  const $ = id => document.getElementById(id);
+  const navFor = id => NAV.find(n => n.id === id) || {};
 
-  /* ---- CONTENT: edit these arrays to change tiles and news ---- */
-  const TOPICS = [
-    {id:'modeling',    title:'3D Modeling & Printing',     icon:'box',    img:'images/home/tile-3d.jpg'},
-    {id:'software',    title:'Software & App Development', icon:'code',   img:'images/home/tile-software.jpg'},
-    {id:'photography', title:'Photography & Graphics',     icon:'camera', img:'images/home/tile-photo.jpg'},
-    {id:'music',       title:'Music',                      icon:'music',  img:'images/home/tile-music.jpg'},
-    {id:'games',       title:'Games',                      icon:'game',   img:'images/home/tile-games.jpg'},
-    {id:'handicraft',  title:'Handicraft',                 icon:'tool',   img:'images/home/tile-handicraft.jpg'},
-    {id:'drawings',    title:'Drawings',                   icon:'pen',    img:'images/home/tile-drawings.jpg'},
-  ];
-  const NEWS = [
-    {title:'New 3D project – Medieval House',   date:'2026-11-29', img:'images/home/news-house.jpg',  href:'3d-modeling.html'},
-    {title:'FileRaptor 1.0 – Ready for testing', date:'2026-11-20', img:'images/home/news-folder.jpg', href:'software.html'},
-  ];
+  PV.load('content/home.json').then(C => {
+    const b = C.banner || {};
+    if (b.image) $('homeBg').style.backgroundImage = `url('${src(b.image)}')`;
+    $('homeTxt').innerHTML = `
+      <h1>${PV.titleHTML(b.title, b.accent, b.underline)}</h1>
+      <p>${fmt(b.text)}</p>
+      <a class="btn" href="about.html">${esc(b.button || 'Learn more about me')} ${icon('arrow')}</a>`;
 
-  // a tile links to its page from the main menu, or shows "coming soon"
-  const hrefFor = id => NAV.find(n => n.id === id)?.href;
-  const linkAttr = (href, label) => href ? `href="${esc(href)}"` : `href="#" data-soon="${esc(label)}"`;
+    // each tile links to its page in the main menu; the icon comes from the menu too
+    $('tiles').innerHTML = (C.tiles || []).map(t => {
+      const n = navFor(t.page);
+      return `<a class="tile" href="${esc(n.href || '#')}">
+        ${t.image ? `<img src="${esc(src(t.image))}" alt="" loading="lazy">` : ''}
+        <div class="lbl">${icon(n.icon || 'arrow')}<span>${esc(t.title)}</span>${icon('arrow','go')}</div>
+      </a>`;
+    }).join('');
 
-  document.getElementById('tiles').innerHTML = TOPICS.map(t => `
-    <a class="tile" ${linkAttr(hrefFor(t.id), t.title)}>
-      <img src="${esc(t.img)}" alt="" loading="lazy">
-      <div class="lbl">${icon(t.icon)}<span>${esc(t.title)}</span>${icon('arrow','go')}</div>
-    </a>`).join('');
+    $('quote').innerHTML = `“${fmt(C.quote)}”`;
 
-  document.getElementById('newsList').innerHTML = NEWS.map(n => `
-    <li><a ${linkAttr(n.href, n.title)}><img class="thumb" src="${esc(n.img)}" alt="">
-      <span><b>${esc(n.title)}</b><time datetime="${esc(n.date)}">${esc(fmtDate(n.date))}</time></span></a></li>`).join('');
-
-  PV.addSearch(NEWS.map(n => ({title:n.title, href:n.href, icon:'arrow'})));
+    const news = (C.news || []).slice().sort((x, y) => String(y.date || '').localeCompare(String(x.date || '')));
+    $('newsList').innerHTML = news.map(n => `
+      <li><a href="${esc(url(n.link) || '#')}">${n.image ? `<img class="thumb" src="${esc(src(n.image))}" alt="">` : ''}
+        <span><b>${esc(n.title)}</b>${n.date ? `<time datetime="${esc(n.date)}">${esc(fmtDate(n.date))}</time>` : ''}</span></a></li>`).join('');
+    PV.addSearch(news.map(n => ({title:n.title, href:url(n.link), icon:'arrow'})));
+  }).catch(err => PV.loadFailed($('homeTxt'), err));
 }
 </script>
 </body>

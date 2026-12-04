@@ -19,7 +19,7 @@
 <!-- ===================== BANNER: portrait + intro ===================== -->
 <style>
 .me{position:relative;border-radius:18px;overflow:hidden;min-height:300px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr) minmax(0,.6fr);align-items:center;background:#0d1016;box-shadow:var(--shadow);color:#f2f3f5}
-.me::before{content:"";position:absolute;top:0;bottom:0;right:0;width:40%;background:url(images/about/lighthouse.jpg) center 22%/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%);opacity:.8}
+.me .lh{position:absolute;top:0;bottom:0;right:0;width:40%;background:center 22%/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%);opacity:.8}
 .me>*{position:relative}
 .me .portrait{align-self:stretch;-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent);mask-image:linear-gradient(90deg,#000 55%,transparent)}
 .me .portrait img{width:100%;height:100%;object-fit:cover;object-position:left center}
@@ -27,16 +27,14 @@
 .me h1{font:700 clamp(36px,4.4vw,60px)/1.05 var(--hand);margin:0 0 12px}
 .me h1 span{color:var(--red2)}
 .me p{margin:0 0 18px;color:#d6d9df;max-width:52ch}
-@media(max-width:900px){.me{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.me::before{width:100%;opacity:.3}}
+@media(max-width:900px){.me{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.me .lh{width:100%;opacity:.3}}
 @media(max-width:600px){.me{grid-template-columns:1fr}.me .portrait{height:260px;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}.me .portrait img{object-position:30% 20%}.me .txt{padding:4px 20px 22px}}
 </style>
+<!-- All texts and pictures on this page are in content/about.json -->
 <section class="me">
-  <div class="portrait"><img src="images/about/portrait.jpg" alt="Per Gammerath"></div>
-  <div class="txt">
-    <h1><span>About</span> me</h1>
-    <p>I'm <strong>Per Gammerath</strong> – a creative soul, graphic designer, 3D artist and DIY enthusiast, living on Bornholm in Denmark.</p>
-    <a class="btn" href="#interests">See what I do <svg class="ico"><use href="#i-arrow"/></svg></a>
-  </div>
+  <div class="lh" id="aboutBg"></div>
+  <div class="portrait"><img id="aboutImg" src="" alt="Per Gammerath"></div>
+  <div class="txt" id="aboutTxt"></div>
 </section>
 
 <!-- ===================== MY STORY ===================== -->
@@ -56,13 +54,12 @@
 <section class="block">
   <div class="story">
     <div>
-      <h2><svg class="ico"><use href="#i-user"/></svg>My story</h2>
-      <p>I have always been happiest when I'm making something – whether it's a logo, a 3D scene, a small app or a piece of wood on the workbench. Graphic design was where it started, and curiosity has pulled me into one new field after another ever since.</p>
-      <p>Living on Bornholm gives me light, coast and quiet, and a lot of what I make is inspired by the island. This website is where I collect it all: finished projects, experiments, tools and the things I learn along the way.</p>
+      <h2><svg class="ico"><use href="#i-user"/></svg><span id="storyTitle"></span></h2>
+      <div id="storyText"></div>
     </div>
-    <blockquote>“Turning ideas<br>into reality”</blockquote>
+    <blockquote id="storyQuote"></blockquote>
   </div>
-  <p class="note">The story and the value texts are placeholders based on what's already on the site – replace them with your own words.</p>
+  <p class="note" id="storyNote"></p>
 </section>
 
 <!-- ===================== WHAT I DO (links to every topic page) ===================== -->
@@ -78,7 +75,7 @@
 .do small{display:block;color:var(--muted);font-size:13px;line-height:1.35;margin-top:2px}
 </style>
 <section class="block" id="interests">
-  <h2><svg class="ico"><use href="#i-heart"/></svg>What I do</h2>
+  <h2><svg class="ico"><use href="#i-heart"/></svg><span id="doTitle"></span></h2>
   <div class="do" id="doList"></div>
 </section>
 
@@ -92,36 +89,28 @@
 @media(max-width:700px){.values{grid-template-columns:1fr}}
 </style>
 <section class="block">
-  <h2><svg class="ico"><use href="#i-award"/></svg>Creative. Curious. Optimistic.</h2>
-  <div class="values">
-    <div class="value"><svg class="ico"><use href="#i-pen"/></svg><h3>Creative</h3><p>I like turning a rough idea into something you can see, use or hold.</p></div>
-    <div class="value"><svg class="ico"><use href="#i-search"/></svg><h3>Curious</h3><p>New tools and techniques are a reason to try, not a reason to wait.</p></div>
-    <div class="value"><svg class="ico"><use href="#i-sun"/></svg><h3>Optimistic</h3><p>Most projects work out in the end – the experiments that don't are part of the fun.</p></div>
-  </div>
+  <h2><svg class="ico"><use href="#i-award"/></svg><span id="valuesTitle"></span></h2>
+  <div class="values" id="valuesList"></div>
 </section>
 </main>
 
 <!-- ===================== RIGHT INFO PANEL ===================== -->
 <aside class="info" id="contact-info">
   <div>
-    <h2>About Me</h2>
-    <ul>
-      <li><svg class="ico"><use href="#i-user"/></svg>Per Gammerath</li>
-      <li><svg class="ico"><use href="#i-pin"/></svg>Bornholm, Denmark</li>
-      <li><svg class="ico"><use href="#i-heart"/></svg>Creative. Curious. Optimistic.</li>
-    </ul>
+    <h2 id="panelTitle"></h2>
+    <ul id="facts"></ul>
   </div>
   <hr>
   <div>
-    <h2>Find me</h2>
+    <h2 id="socialTitle"></h2>
     <div class="social find" id="findMe"></div>
   </div>
   <hr>
   <div>
-    <h2>Say hello</h2>
-    <p>Questions, ideas or a project you'd like to talk about? I'd love to hear from you.</p>
+    <h2 id="helloTitle"></h2>
+    <p id="helloText"></p>
   </div>
-  <a class="btn" href="#" data-soon="Contact" style="justify-content:center">Contact me <svg class="ico"><use href="#i-chat"/></svg></a>
+  <a class="btn" href="#" data-soon="Contact" style="justify-content:center"><span id="helloBtn"></span> <svg class="ico"><use href="#i-chat"/></svg></a>
 </aside>
 </div>
 
@@ -130,28 +119,55 @@
 <script src="js/site.js"></script>
 <script>
 {
-  const {NAV, esc, icon} = PV;
-  /* ---- one line per topic; the link comes from the main menu in js/site.js ---- */
-  const DO = [
-    {id:'modeling',    text:'Models, renders and 3D printing',     img:'images/about/3d-modeling.jpg'},
-    {id:'animation',   text:'Bringing my models to life',          img:null},
-    {id:'software',    text:'Apps and tools I have built',         img:'images/about/software.jpg'},
-    {id:'photography', text:'Photos and graphic design',           img:'images/about/photography.jpg'},
-    {id:'music',       text:'Tracks, sounds and records',          img:'images/about/music.jpg'},
-    {id:'games',       text:'Prototypes and favourite games',      img:'images/about/games.jpg'},
-    {id:'handicraft',  text:'Woodwork and DIY builds',             img:'images/about/handicraft.jpg'},
-    {id:'drawings',    text:'Pencil, ink and digital sketches',    img:'images/about/drawings.jpg'},
-  ];
-  /* social icons come from SOCIAL in js/site.js, so they match the footer */
-  document.getElementById('findMe').innerHTML = PV.SOCIAL.map(s =>
-    `<a href="${esc(s.href)}" aria-label="${esc(s.label)}">${icon(s.icon)}</a>`).join('');
+  const {NAV, esc, icon, src, url, fmt, paras} = PV;
+  const $ = id => document.getElementById(id);
+  const text = (id, t) => { $(id).textContent = t || ''; };
 
-  document.getElementById('doList').innerHTML = DO.map(d => {
-    const n = NAV.find(x => x.id === d.id);
-    return `<a href="${esc(n.href)}">
-      ${d.img ? `<img src="${esc(d.img)}" alt="" loading="lazy">` : `<span class="noimg">${icon(n.icon)}</span>`}
-      <span><b>${icon(n.icon)}${esc(n.label)}</b><small>${esc(d.text)}</small></span></a>`;
-  }).join('');
+  PV.load('content/about.json').then(C => {
+    const b = C.banner || {}, st = C.story || {}, it = C.interests || {}, va = C.values || {}, pa = C.panel || {};
+
+    // banner
+    if (b.background) $('aboutBg').style.backgroundImage = `url('${src(b.background)}')`;
+    if (b.image) $('aboutImg').src = src(b.image); else $('aboutImg').remove();
+    $('aboutTxt').innerHTML = `
+      <h1>${PV.titleHTML(b.title, b.accent)}</h1>
+      <p>${fmt(b.text)}</p>
+      <a class="btn" href="#interests">${esc(b.button || 'See what I do')} ${icon('arrow')}</a>`;
+
+    // my story
+    text('storyTitle', st.title);
+    $('storyText').innerHTML = paras(st.text);
+    $('storyQuote').innerHTML = st.quote ? `“${fmt(st.quote)}”` : '';
+    text('storyNote', st.note);
+
+    // what I do – each item links to its page from the main menu
+    text('doTitle', it.title);
+    $('doList').innerHTML = (it.items || []).map(d => {
+      const n = NAV.find(x => x.id === d.page) || {label: d.page, icon: 'arrow', href: '#'};
+      return `<a href="${esc(n.href)}">
+        ${d.image ? `<img src="${esc(src(d.image))}" alt="" loading="lazy">` : `<span class="noimg">${icon(n.icon)}</span>`}
+        <span><b>${icon(n.icon)}${esc(n.label)}</b><small>${esc(d.text)}</small></span></a>`;
+    }).join('');
+
+    // values
+    text('valuesTitle', va.title);
+    $('valuesList').innerHTML = (va.items || []).map(v =>
+      `<div class="value">${icon(v.icon || 'heart')}<h3>${esc(v.title)}</h3><p>${fmt(v.text)}</p></div>`).join('');
+
+    // right panel
+    text('panelTitle', pa.title);
+    $('facts').innerHTML = (pa.facts || []).map(f => `<li>${icon(f.icon || 'heart')}${esc(f.text)}</li>`).join('');
+    text('socialTitle', pa.socialTitle);
+    text('helloTitle', pa.helloTitle);
+    $('helloText').innerHTML = fmt(pa.helloText);
+    text('helloBtn', pa.button || 'Contact me');
+  }).catch(err => PV.loadFailed($('aboutTxt'), err));
+
+  // social icons come from content/site.json, so they match the footer
+  PV.siteData.then(d => {
+    $('findMe').innerHTML = (d.social || []).map(s =>
+      `<a href="${esc(url(s.url))}" aria-label="${esc(s.label)}">${icon(s.icon)}</a>`).join('');
+  });
 }
 </script>
 </body>

@@ -1,0 +1,71 @@
+{
+  "title": "Games & Play",
+  "accent": "Games",
+  "intro": "Game prototypes, levels and the games I love.\nBuilt with my own 3D models.",
+  "cta": "About my games",
+  "banner": "/images/games/banner.jpg",
+  "icon": "game",
+  "categories": [
+    "Game Dev",
+    "Reviews",
+    "Mods",
+    "Retro",
+    "Others"
+  ],
+  "projects": [
+    {
+      "title": "Castle Escape",
+      "desc": "A small puzzle game prototype set in the Fantasy Castle.",
+      "cat": "Game Dev",
+      "tool": "Godot",
+      "date": "2026-11-01",
+      "img": "/images/games/castle-escape.jpg"
+    },
+    {
+      "title": "Viking Raid Level",
+      "desc": "A test level using the Viking Longship model.",
+      "cat": "Game Dev",
+      "tool": "Unity",
+      "date": "2026-09-19",
+      "img": "/images/games/viking-raid-level.jpg"
+    },
+    {
+      "title": "Retro Favourites",
+      "desc": "The classic games that got me started.",
+      "cat": "Retro",
+      "tool": "Notes",
+      "date": "2026-07-27"
+    },
+    {
+      "title": "Gaming Corner",
+      "desc": "My controller and setup.",
+      "cat": "Others",
+      "tool": "Setup",
+      "date": "2026-05-15",
+      "img": "/images/games/gaming-corner.jpg"
+    }
+  ],
+  "about": {
+    "title": "About Games",
+    "text": "Games combine everything I enjoy: 3D, code, music and stories. Here are my prototypes and a few thoughts on games I play."
+  },
+  "tools": [
+    {
+      "name": "Godot",
+      "icon": "game",
+      "img": "/images/icons/godot.svg"
+    },
+    {
+      "name": "Unity",
+      "icon": "box",
+      "img": "/images/icons/unity.svg"
+    },
+    {
+      "name": "Blender",
+      "icon": "layers",
+      "img": "/images/icons/blender.jpg"
+    }
+  ],
+  "sampleNote": "Projects, tools and texts on this page are placeholders – replace them with your own.",
+  "perPage": 8
+}

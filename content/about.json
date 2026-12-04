@@ -1,0 +1,102 @@
+{
+  "banner": {
+    "title": "About me",
+    "accent": "About",
+    "text": "I'm **Per Gammerath** – a creative soul, graphic designer, 3D artist and DIY enthusiast, living on Bornholm in Denmark.",
+    "button": "See what I do",
+    "image": "/images/about/portrait.jpg",
+    "background": "/images/about/lighthouse.jpg"
+  },
+  "story": {
+    "title": "My story",
+    "text": "I have always been happiest when I'm making something – whether it's a logo, a 3D scene, a small app or a piece of wood on the workbench. Graphic design was where it started, and curiosity has pulled me into one new field after another ever since.\n\nLiving on Bornholm gives me light, coast and quiet, and a lot of what I make is inspired by the island. This website is where I collect it all: finished projects, experiments, tools and the things I learn along the way.",
+    "quote": "Turning ideas\ninto reality",
+    "note": "The story and the value texts are placeholders based on what's already on the site – replace them with your own words."
+  },
+  "interests": {
+    "title": "What I do",
+    "items": [
+      {
+        "page": "modeling",
+        "text": "Models, renders and 3D printing",
+        "image": "/images/about/3d-modeling.jpg"
+      },
+      {
+        "page": "animation",
+        "text": "Bringing my models to life",
+        "image": ""
+      },
+      {
+        "page": "software",
+        "text": "Apps and tools I have built",
+        "image": "/images/about/software.jpg"
+      },
+      {
+        "page": "photography",
+        "text": "Photos and graphic design",
+        "image": "/images/about/photography.jpg"
+      },
+      {
+        "page": "music",
+        "text": "Tracks, sounds and records",
+        "image": "/images/about/music.jpg"
+      },
+      {
+        "page": "games",
+        "text": "Prototypes and favourite games",
+        "image": "/images/about/games.jpg"
+      },
+      {
+        "page": "handicraft",
+        "text": "Woodwork and DIY builds",
+        "image": "/images/about/handicraft.jpg"
+      },
+      {
+        "page": "drawings",
+        "text": "Pencil, ink and digital sketches",
+        "image": "/images/about/drawings.jpg"
+      }
+    ]
+  },
+  "values": {
+    "title": "Creative. Curious. Optimistic.",
+    "items": [
+      {
+        "icon": "pen",
+        "title": "Creative",
+        "text": "I like turning a rough idea into something you can see, use or hold."
+      },
+      {
+        "icon": "search",
+        "title": "Curious",
+        "text": "New tools and techniques are a reason to try, not a reason to wait."
+      },
+      {
+        "icon": "sun",
+        "title": "Optimistic",
+        "text": "Most projects work out in the end – the experiments that don't are part of the fun."
+      }
+    ]
+  },
+  "panel": {
+    "title": "About Me",
+    "facts": [
+      {
+        "icon": "user",
+        "text": "Per Gammerath"
+      },
+      {
+        "icon": "pin",
+        "text": "Bornholm, Denmark"
+      },
+      {
+        "icon": "heart",
+        "text": "Creative. Curious. Optimistic."
+      }
+    ],
+    "socialTitle": "Find me",
+    "helloTitle": "Say hello",
+    "helloText": "Questions, ideas or a project you'd like to talk about? I'd love to hear from you.",
+    "button": "Contact me"
+  }
+}

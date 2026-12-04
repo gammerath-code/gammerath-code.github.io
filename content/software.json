@@ -1,0 +1,71 @@
+{
+  "title": "Software & Apps",
+  "accent": "Software",
+  "intro": "Programs, apps and small tools I have built.\nSome are finished, some are still in testing.",
+  "cta": "About my software",
+  "banner": "/images/software/banner.jpg",
+  "icon": "code",
+  "categories": [
+    "Desktop",
+    "Web",
+    "Mobile",
+    "Tools & Scripts",
+    "Others"
+  ],
+  "projects": [
+    {
+      "title": "FileRaptor 1.0",
+      "desc": "Version 1.0 is ready for testing.",
+      "cat": "Desktop",
+      "tool": "C#",
+      "date": "2026-11-20"
+    },
+    {
+      "title": "Pega Vision Website",
+      "desc": "This website, built with plain HTML, CSS and JavaScript.",
+      "cat": "Web",
+      "tool": "JavaScript",
+      "date": "2026-12-04"
+    },
+    {
+      "title": "Render Queue Helper",
+      "desc": "A small script that batches 3D renders overnight.",
+      "cat": "Tools & Scripts",
+      "tool": "Python",
+      "date": "2026-09-10"
+    },
+    {
+      "title": "Bornholm Weather",
+      "desc": "A tiny weather app for the island.",
+      "cat": "Mobile",
+      "tool": "JavaScript",
+      "date": "2026-07-01"
+    }
+  ],
+  "about": {
+    "title": "About my Software",
+    "text": "I write software to solve my own everyday problems – and sometimes other people's too. Here you can follow my apps and tools from idea to release."
+  },
+  "tools": [
+    {
+      "name": "Visual Studio Code",
+      "icon": "monitor"
+    },
+    {
+      "name": "C#",
+      "icon": "code"
+    },
+    {
+      "name": "Python",
+      "icon": "terminal",
+      "img": "/images/icons/python.svg"
+    },
+    {
+      "name": "JavaScript",
+      "icon": "zap",
+      "img": "/images/icons/javascript.svg"
+    }
+  ],
+  "sampleNote": "Projects, tools and texts on this page are placeholders – replace them with your own.",
+  "perPage": 8
+}

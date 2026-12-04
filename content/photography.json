@@ -1,0 +1,67 @@
+{
+  "title": "Photography & Graphics",
+  "accent": "Photography",
+  "intro": "Photos from Bornholm and beyond, plus graphic design work.\nLight, coast and details.",
+  "cta": "About my photography",
+  "banner": "/images/photography/banner.jpg",
+  "icon": "camera",
+  "categories": [
+    "Landscape",
+    "Nature",
+    "Architecture",
+    "Graphic Design",
+    "Others"
+  ],
+  "projects": [
+    {
+      "title": "Sunset at the Coast",
+      "desc": "Golden hour over the rocks.",
+      "cat": "Landscape",
+      "tool": "Camera",
+      "date": "2026-10-21",
+      "img": "/images/photography/sunset-at-the-coast.jpg"
+    },
+    {
+      "title": "Lighthouse at Dusk",
+      "desc": "A lighthouse on the coast as the sun sets.",
+      "cat": "Landscape",
+      "tool": "Camera",
+      "date": "2026-09-03",
+      "img": "/images/photography/lighthouse-at-dusk.jpg"
+    },
+    {
+      "title": "Morning Dew",
+      "desc": "Close-ups of plants early in the morning.",
+      "cat": "Nature",
+      "tool": "Camera",
+      "date": "2026-07-18"
+    },
+    {
+      "title": "Pega Vision Logo",
+      "desc": "The logo and feather mark for this website.",
+      "cat": "Graphic Design",
+      "tool": "Affinity Designer",
+      "date": "2026-05-30"
+    }
+  ],
+  "about": {
+    "title": "About Photography",
+    "text": "I photograph what catches my eye – mostly landscapes, light and small details. The graphics side covers logos, posters and other design work."
+  },
+  "tools": [
+    {
+      "name": "Lightroom",
+      "icon": "aperture"
+    },
+    {
+      "name": "Photoshop",
+      "icon": "image"
+    },
+    {
+      "name": "Affinity Designer",
+      "icon": "feather"
+    }
+  ],
+  "sampleNote": "Projects, tools and texts on this page are placeholders – replace them with your own.",
+  "perPage": 8
+}

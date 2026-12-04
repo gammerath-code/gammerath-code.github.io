@@ -1,0 +1,122 @@
+{
+  "title": "3D Modeling",
+  "accent": "3D",
+  "intro": "A selection of my 3D graphics, models and renders.\nCreated with Cinema 4D, Blender, SketchUp and more.",
+  "cta": "About my 3D work",
+  "banner": "/images/3d-modeling/banner.jpg",
+  "icon": "box",
+  "categories": [
+    "Architecture",
+    "Characters",
+    "Objects",
+    "Product Design",
+    "Scenes",
+    "Others"
+  ],
+  "projects": [
+    {
+      "title": "Modern House",
+      "desc": "A modern villa with large windows and a minimalist design.",
+      "cat": "Architecture",
+      "tool": "C4D",
+      "date": "2026-10-10",
+      "views": 1200,
+      "img": "/images/3d-modeling/modern-house.jpg"
+    },
+    {
+      "title": "Robot Buddy",
+      "desc": "A friendly little robot with steampunk details.",
+      "cat": "Characters",
+      "tool": "C4D",
+      "date": "2026-09-28",
+      "views": 850,
+      "img": "/images/3d-modeling/robot-buddy.jpg"
+    },
+    {
+      "title": "Viking Longship",
+      "desc": "A detailed 3D model of a Viking ship.",
+      "cat": "Objects",
+      "tool": "Blender",
+      "date": "2026-09-15",
+      "views": 1100,
+      "img": "/images/3d-modeling/viking-longship.jpg"
+    },
+    {
+      "title": "Classical Bust",
+      "desc": "A detailed sculpture in marble style.",
+      "cat": "Characters",
+      "tool": "C4D",
+      "date": "2026-08-30",
+      "views": 930,
+      "img": "/images/3d-modeling/classical-bust.jpg"
+    },
+    {
+      "title": "Living Room",
+      "desc": "A cozy living room interior with warm atmosphere.",
+      "cat": "Scenes",
+      "tool": "Blender",
+      "date": "2026-08-12",
+      "views": 1400,
+      "img": "/images/3d-modeling/living-room.jpg"
+    },
+    {
+      "title": "VW Bus",
+      "desc": "A classic Volkswagen bus in beautiful surroundings.",
+      "cat": "Product Design",
+      "tool": "C4D",
+      "date": "2026-07-25",
+      "views": 1700,
+      "img": "/images/3d-modeling/vw-bus.jpg"
+    },
+    {
+      "title": "Fantasy Castle",
+      "desc": "A magical castle in fantasy style.",
+      "cat": "Scenes",
+      "tool": "Blender",
+      "date": "2026-07-10",
+      "views": 1300,
+      "img": "/images/3d-modeling/fantasy-castle.jpg"
+    },
+    {
+      "title": "Lifebuoy",
+      "desc": "A realistic lifebuoy with rope.",
+      "cat": "Objects",
+      "tool": "C4D",
+      "date": "2026-06-18",
+      "views": 740,
+      "img": "/images/3d-modeling/lifebuoy.jpg"
+    }
+  ],
+  "about": {
+    "title": "About 3D Modeling",
+    "text": "I love creating 3D models, from realistic renders to stylized graphics. Here you can explore a selection of my work, tools and experiments with 3D."
+  },
+  "tools": [
+    {
+      "name": "Cinema 4D",
+      "icon": "box",
+      "img": "/images/icons/cinema4d.jpg"
+    },
+    {
+      "name": "Blender",
+      "icon": "layers",
+      "img": "/images/icons/blender.jpg"
+    },
+    {
+      "name": "SketchUp",
+      "icon": "home",
+      "img": "/images/icons/sketchup.jpg"
+    },
+    {
+      "name": "FreeCAD",
+      "icon": "cpu",
+      "img": "/images/icons/freecad.jpg"
+    }
+  ],
+  "panelImg": {
+    "src": "/images/3d-modeling/teapot.jpg",
+    "alt": "Wireframe render of a teapot"
+  },
+  "sampleNote": "Project titles, dates and view counts are sample content taken from the mockup.",
+  "perPage": 8
+}

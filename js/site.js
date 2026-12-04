@@ -7,6 +7,9 @@
      <body data-page="home">          (id from NAV below)
      <div id="site-header"></div> ... <div id="site-footer"></div>
      <script src="js/site.js"></script>  before its own script
+
+   Texts and pictures live in the content/ folder (edited with Pages CMS).
+   Social links and the copyright line come from content/site.json.
    ========================================================== */
 (function () {
 
@@ -21,10 +24,6 @@
     {id:'games',       label:'Games',       icon:'game',   href:'games.html'},
     {id:'handicraft',  label:'Handicraft',  icon:'tool',   href:'handicraft.html'},
     {id:'drawings',    label:'Drawings',    icon:'pen',    href:'drawings.html'},
-  ];
-  const SOCIAL = [ // put your real profile links in href
-    {label:'YouTube',  icon:'youtube',  href:'#'},
-    {label:'Facebook', icon:'facebook', href:'#'},
   ];
 
   /* ---- ICON SET (Feather-style line icons) ---- */
@@ -89,8 +88,26 @@
     t.textContent = msg; t.classList.add('show');
     clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
   };
+  /* content helpers */
+  const src = p => p ? String(p).replace(/^\/+/, '') : '';              // image paths: always relative to the site
+  const fmt = t => esc(t || '').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');  // **bold** + line breaks
+  const paras = t => String(t || '').split(/\n\s*\n/).filter(x => x.trim()).map(x => `<p>${fmt(x.trim())}</p>`).join('');
+  const titleHTML = (title, accent, underline) => {                   // red accent word + optional underlined word
+    let h = esc(title || '');
+    if (accent) h = h.replace(esc(accent), `<span>${esc(accent)}</span>`);
+    if (underline) h = h.replace(esc(underline), `<span class="ul">${esc(underline)}</span>`);
+    return h;
+  };
+  const url = u => /^(https?:\/\/|mailto:|#|[\w.\/-]+(#[\w-]*)?$)/i.test(u || '') ? u : '#';   // only normal links
+  const load = path => fetch(path, {cache: 'no-cache'}).then(r => { if (!r.ok) throw new Error(path + ' ' + r.status); return r.json(); });
+  const loadFailed = (el, err) => {
+    console.error(err);
+    if (el) el.innerHTML = `<p class="load-error">This content could not be loaded.${location.protocol === 'file:' ? ' Pages opened straight from your disk can\'t read the content files – open the site through a web server or on GitHub Pages.' : ' Please try reloading the page.'}</p>`;
+  };
+  const siteData = load('content/site.json').catch(err => { console.error(err); return {social: [], copyright: 'Pega Vision'}; });
+
   const searchItems = [...NAV.map(n => ({title:n.label, href:n.href, icon:n.icon})), {title:'About me', href:'about.html', icon:'user'}];
-  window.PV = { NAV, SOCIAL, esc, icon, fmtDate, toast, addSearch: items => searchItems.push(...items) };
+  window.PV = { NAV, esc, icon, fmtDate, toast, src, url, fmt, paras, titleHTML, load, loadFailed, siteData, addSearch: items => searchItems.push(...items) };
 
   /* ---- inject icon sprite ---- */
   const sprite = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -133,10 +150,16 @@
   <footer class="foot" id="contact">
     <div class="wrap">
       <a class="contact" href="#" data-soon="Contact">${icon('chat')}Contact</a>
-      <div class="social">${SOCIAL.map(s => `<a href="${s.href}" aria-label="${s.label}">${icon(s.icon)}</a>`).join('')}</div>
+      <div class="social" id="footSocial"></div>
     </div>
   </footer>
-  <p class="copy">© ${new Date().getFullYear()} Pega Vision · Per Gammerath</p>`;
+  <p class="copy" id="copyLine"></p>`;
+  siteData.then(d => {
+    const fs = document.getElementById('footSocial');
+    if (fs) fs.innerHTML = (d.social || []).map(x => `<a href="${esc(url(x.url))}" aria-label="${esc(x.label)}">${icon(x.icon)}</a>`).join('');
+    const cl = document.getElementById('copyLine');
+    if (cl) cl.textContent = `© ${new Date().getFullYear()} ${d.copyright || ''}`;
+  });
 
   /* ---- "coming soon" links ---- */
   document.addEventListener('click', e => {

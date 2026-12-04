@@ -1,0 +1,70 @@
+{
+  "title": "Handicraft & DIY",
+  "accent": "Handicraft",
+  "intro": "Woodwork, restorations and things made by hand.\nSawdust included.",
+  "cta": "About my handicraft",
+  "banner": "/images/handicraft/banner.jpg",
+  "icon": "tool",
+  "categories": [
+    "Woodwork",
+    "Restoration",
+    "Electronics",
+    "Home",
+    "Others"
+  ],
+  "projects": [
+    {
+      "title": "Restored Hand Plane",
+      "desc": "An old plane cleaned, sharpened and back in use.",
+      "cat": "Restoration",
+      "tool": "Hand tools",
+      "date": "2026-10-30",
+      "img": "/images/handicraft/restored-hand-plane.jpg"
+    },
+    {
+      "title": "Oak Wall Shelf",
+      "desc": "A simple shelf with hidden mounting.",
+      "cat": "Woodwork",
+      "tool": "Hand tools",
+      "date": "2026-09-12"
+    },
+    {
+      "title": "Workshop LED Lighting",
+      "desc": "Brighter, warmer light over the workbench.",
+      "cat": "Electronics",
+      "tool": "Soldering iron",
+      "date": "2026-08-04"
+    },
+    {
+      "title": "Bird House",
+      "desc": "A bird house for the garden.",
+      "cat": "Home",
+      "tool": "Hand tools",
+      "date": "2026-04-22"
+    }
+  ],
+  "about": {
+    "title": "About Handicraft",
+    "text": "I like making things with my hands – from woodwork to small electronics. Here I share builds, restorations and the lessons learned along the way."
+  },
+  "tools": [
+    {
+      "name": "Hand plane",
+      "icon": "tool"
+    },
+    {
+      "name": "Chisels",
+      "icon": "pen"
+    },
+    {
+      "name": "3D printer",
+      "icon": "printer"
+    },
+    {
+      "name": "Soldering iron",
+      "icon": "zap"
+    }
+  ],
+  "sampleNote": "Projects, tools and texts on this page are placeholders – replace them with your own.",
+  "perPage": 8
+}

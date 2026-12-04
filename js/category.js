@@ -1,44 +1,51 @@
 /* ==========================================================
    PEGA VISION – category page template
-   Builds a whole category page (banner, filters, cards, pages,
-   popup, right-hand panel) from window.PAGE, which each page
-   sets in a small <script> before loading this file.
+   Builds a whole topic page (banner, filters, cards, pages, popup,
+   right-hand panel) from the page's data file in content/.
 
-   window.PAGE = {
-     title:'3D Modeling', accent:'3D',          // accent = red part of the title
-     intro:'Line one.<br>Line two.',            // text under the title (may use <br>)
-     cta:'About my 3D work',                    // banner button text
-     banner:'images/3d-modeling/banner.jpg',    // optional; without it a drawn banner is used
-     icon:'box',                                // icon name from js/site.js
-     categories:['Architecture', ...],          // filter buttons ("All" is added)
-     projects:[{title, desc, cat, tool, date:'YYYY-MM-DD', views, img}],  // views + img optional
-     about:{title:'About 3D Modeling', text:'...'},
-     tools:[{name:'Blender', img:'images/icons/blender.jpg', icon:'layers'}],  // img = real logo (shown if given), else line icon
-     panelImg:{src:'...', alt:'...'},           // optional picture at the bottom of the panel
-     sampleNote:'...',                          // optional small note under the cards
-     perPage:8,
-   }
+   The page's HTML only needs:
+     <body data-page="modeling" data-content="content/3d-modeling.json">
+
+   Data file fields (edit them in Pages CMS, or by hand):
+     title, accent        page title; accent = the word shown in red
+     intro                text under the title (**bold**, new lines allowed)
+     cta                  banner button text
+     banner               banner picture (leave empty for a drawn banner)
+     icon                 icon name from js/site.js
+     categories           filter buttons ("All" is added automatically)
+     projects             [{title, desc, cat, tool, date:'YYYY-MM-DD', views, img}]  views + img optional
+     about                {title, text}
+     tools                [{name, img, icon}]  img = real logo, else the line icon
+     panelImg             {src, alt}  optional picture at the bottom of the panel
+     sampleNote           optional small note under the cards
+     perPage              cards per page
    ========================================================== */
 (function () {
-  const P = window.PAGE, {esc, icon} = PV;
-  const perPage = P.perPage || 8;
+  const {esc, icon} = PV;
+  const host = document.getElementById('page');
+  PV.load(document.body.dataset.content).then(build).catch(err => PV.loadFailed(host, err));
+
+  function build(P) {
+  if (P.title) document.title = P.title + ' – Pega Vision';
+  P.projects = P.projects || []; P.categories = P.categories || []; P.about = P.about || {title:'', text:''};
+  const perPage = Number(P.perPage) || 8;
   const HUES = [4, 215, 22, 350, 200, 12];   // warm reds/oranges + blues, to match the site colours
-  const hasViews = P.projects.some(p => p.views != null);
-  const titleHTML = P.accent && P.title.startsWith(P.accent)
-    ? `<span>${esc(P.accent)}</span>${esc(P.title.slice(P.accent.length))}` : esc(P.title);
+  const hasNum = v => v !== '' && v != null && !isNaN(v);
+  const hasViews = P.projects.some(p => hasNum(p.views));
+  const titleHTML = PV.titleHTML(P.title, P.accent);
   const art = (p, i) => p.img
-    ? `<img src="${esc(p.img)}" alt="" loading="lazy">`
+    ? `<img src="${esc(PV.src(p.img))}" alt="" loading="lazy">`
     : `<div class="ph" style="--h:${HUES[i % HUES.length]}">${icon(P.icon)}</div>`;
 
   document.getElementById('page').outerHTML = `
   <div class="wrap wide layout">
     <main class="content" id="top">
       <section class="banner ${P.banner ? '' : 'noimg'}">
-        <div class="bg" ${P.banner ? `style="background-image:url('${esc(P.banner)}')"` : ''}></div>
+        <div class="bg" ${P.banner ? `style="background-image:url('${esc(PV.src(P.banner))}')"` : ''}></div>
         ${P.banner ? '' : icon(P.icon, 'big')}
         <div class="txt">
           <h1>${titleHTML}</h1>
-          <p>${P.intro}</p>
+          <p>${PV.fmt(P.intro)}</p>
           <a class="btn" href="#about">${esc(P.cta || 'About this topic')} ${icon('arrow')}</a>
         </div>
       </section>
@@ -70,14 +77,14 @@
     <aside class="info" id="about">
       <div>
         <h2>${esc(P.about.title)}</h2>
-        <p>${esc(P.about.text)}</p>
+        <p>${PV.fmt(P.about.text)}</p>
       </div>
       ${P.tools && P.tools.length ? `<hr>
       <div>
         <h2>My Tools</h2>
-        <ul>${P.tools.map(t => `<li>${t.img ? `<img class="logo20" src="${esc(t.img)}" alt="">` : icon(t.icon || P.icon)}${esc(t.name)}</li>`).join('')}</ul>
+        <ul>${P.tools.map(t => `<li>${t.img ? `<img class="logo20" src="${esc(PV.src(t.img))}" alt="">` : icon(t.icon || P.icon)}${esc(t.name)}</li>`).join('')}</ul>
       </div>` : ''}
-      ${P.panelImg ? `<img class="pic" src="${esc(P.panelImg.src)}" alt="${esc(P.panelImg.alt || '')}">` : ''}
+      ${P.panelImg && P.panelImg.src ? `<img class="pic" src="${esc(PV.src(P.panelImg.src))}" alt="${esc(P.panelImg.alt || '')}">` : ''}
     </aside>
   </div>
 
@@ -98,14 +105,14 @@
   const $ = id => document.getElementById(id);
   const fmtViews = n => n >= 1000 ? (n / 1000).toFixed(1).replace('.0', '') + 'k' : String(n);
   const metaHTML = p => `
-    <span>${icon(P.icon)}${esc(p.tool)}</span>
-    <span>${icon('calendar')}<time datetime="${esc(p.date)}">${esc(p.date)}</time></span>
-    ${p.views != null ? `<span>${icon('eye')}${esc(fmtViews(p.views))}</span>` : ''}`;
+    ${p.tool ? `<span>${icon(P.icon)}${esc(p.tool)}</span>` : ''}
+    ${p.date ? `<span>${icon('calendar')}<time datetime="${esc(p.date)}">${esc(p.date)}</time></span>` : ''}
+    ${hasNum(p.views) ? `<span>${icon('eye')}${esc(fmtViews(p.views))}</span>` : ''}`;
   const sorters = {
-    new:   (a, b) => b.date.localeCompare(a.date),
-    old:   (a, b) => a.date.localeCompare(b.date),
+    new:   (a, b) => String(b.date || '').localeCompare(String(a.date || '')),
+    old:   (a, b) => String(a.date || '').localeCompare(String(b.date || '')),
     views: (a, b) => (b.views || 0) - (a.views || 0),
-    name:  (a, b) => a.title.localeCompare(b.title),
+    name:  (a, b) => String(a.title || '').localeCompare(String(b.title || '')),
   };
   const indexOf = p => P.projects.indexOf(p);
 
@@ -167,7 +174,7 @@
   $('cards').addEventListener('click', e => {
     const c = e.target.closest('.card'); if (!c) return;
     const p = shown[Number(c.dataset.i)];
-    $('dArt').innerHTML = p.img ? `<img src="${esc(p.img)}" alt="${esc(p.title)}">` : art(p, indexOf(p));
+    $('dArt').innerHTML = p.img ? `<img src="${esc(PV.src(p.img))}" alt="${esc(p.title)}">` : art(p, indexOf(p));
     $('dCat').textContent = p.cat; $('dTitle').textContent = p.title; $('dDesc').textContent = p.desc;
     $('dMeta').innerHTML = metaHTML(p);
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
@@ -180,4 +187,5 @@
   PV.addSearch(P.projects.map(p => ({title:p.title, href:`${here}#gallery`, icon:P.icon})));
 
   render();
+  }
 })();

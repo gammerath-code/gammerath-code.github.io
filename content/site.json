@@ -1,0 +1,15 @@
+{
+  "social": [
+    {
+      "label": "YouTube",
+      "icon": "youtube",
+      "url": "#"
+    },
+    {
+      "label": "Facebook",
+      "icon": "facebook",
+      "url": "#"
+    }
+  ],
+  "copyright": "Pega Vision · Per Gammerath"
+}

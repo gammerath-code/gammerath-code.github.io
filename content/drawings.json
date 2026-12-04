@@ -1,0 +1,67 @@
+{
+  "title": "Drawings & Sketches",
+  "accent": "Drawings",
+  "intro": "Pencil, ink and digital drawings.\nWhere most of my ideas start.",
+  "cta": "About my drawings",
+  "banner": "/images/drawings/banner.jpg",
+  "icon": "pen",
+  "categories": [
+    "Pencil",
+    "Ink",
+    "Digital",
+    "Portraits",
+    "Others"
+  ],
+  "projects": [
+    {
+      "title": "Portrait Study",
+      "desc": "A pencil portrait study.",
+      "cat": "Portraits",
+      "tool": "Pencil",
+      "date": "2026-11-08",
+      "img": "/images/drawings/portrait-study.jpg"
+    },
+    {
+      "title": "Lighthouse Sketch",
+      "desc": "A quick ink sketch on location.",
+      "cat": "Ink",
+      "tool": "Fineliner",
+      "date": "2026-09-30"
+    },
+    {
+      "title": "Robot Concept",
+      "desc": "The first sketch for the Robot Buddy 3D model.",
+      "cat": "Digital",
+      "tool": "Krita",
+      "date": "2026-08-17"
+    },
+    {
+      "title": "Old Town Street",
+      "desc": "A street scene in pencil.",
+      "cat": "Pencil",
+      "tool": "Pencil",
+      "date": "2026-06-09"
+    }
+  ],
+  "about": {
+    "title": "About Drawings",
+    "text": "Drawing is how I think on paper. Some sketches stay sketches, others become 3D models, paintings or games."
+  },
+  "tools": [
+    {
+      "name": "Graphite pencils",
+      "icon": "pencil"
+    },
+    {
+      "name": "Fineliners",
+      "icon": "pen"
+    },
+    {
+      "name": "Krita",
+      "icon": "feather",
+      "img": "/images/icons/krita.svg"
+    }
+  ],
+  "sampleNote": "Projects, tools and texts on this page are placeholders – replace them with your own.",
+  "perPage": 8
+}
