@@ -13,33 +13,11 @@
   ],
   "projects": [
     {
-      "title": "Robot Walk Cycle",
-      "desc": "A short walk-cycle test with the Robot Buddy model.",
-      "cat": "Character",
-      "tool": "Blender",
-      "date": "2026-11-05"
-    },
-    {
-      "title": "Logo Reveal",
-      "desc": "An animated intro for the Pega Vision logo.",
-      "cat": "Motion Graphics",
-      "tool": "After Effects",
-      "date": "2026-10-02"
-    },
-    {
-      "title": "VW Bus Turntable",
-      "desc": "A 360° turntable of the VW Bus model.",
-      "cat": "Product",
-      "tool": "C4D",
-      "date": "2026-08-20",
-      "img": ""
-    },
-    {
-      "title": "Lighthouse Day to Night",
-      "desc": "A sky animation around a Bornholm lighthouse.",
+      "title": "Example",
+      "desc": "Example",
       "cat": "Others",
-      "tool": "Blender",
-      "date": "2026-06-14",
+      "tool": "Made with",
+      "date": "",
       "img": ""
     }
   ],
@@ -50,19 +28,20 @@
   "tools": [
     {
       "name": "Blender",
-      "icon": "layers",
-      "img": "/images/icons/blender.jpg"
+      "img": "/images/icons/blender.jpg",
+      "icon": "layers"
     },
     {
       "name": "Cinema 4D",
-      "icon": "box",
-      "img": "/images/icons/cinema4d.jpg"
+      "img": "/images/icons/cinema4d.jpg",
+      "icon": "box"
     },
     {
       "name": "After Effects",
       "icon": "film"
     }
   ],
+  "panelImg": {},
   "sampleNote": "Projects, tools and texts on this page are placeholders – replace them with your own.",
   "perPage": 8
 }
