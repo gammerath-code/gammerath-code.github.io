@@ -10,16 +10,24 @@
     "Nature",
     "Architecture",
     "Graphic Design",
-    "Others"
+    "Others",
+    "Portraits"
   ],
   "projects": [
     {
-      "title": "Sunset at the Coast",
-      "desc": "Golden hour over the rocks.",
-      "cat": "Landscape",
+      "title": "Luna",
+      "desc": "",
+      "cat": "Portraits",
       "tool": "Camera",
-      "date": "2026-10-21",
-      "img": ""
+      "date": "",
+      "img": "/images/luna.jpg"
+    },
+    {
+      "title": "Luna",
+      "cat": "Portraits",
+      "tool": "Camera",
+      "date": "",
+      "img": "/images/luna02.jpg"
     }
   ],
   "about": {
