@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pega Vision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/category.css">
+</head>
+<body data-page="home">
+
+<div id="site-header"></div>
+
+<!-- ===================== BANNER (same as the category pages, from css/category.css) ===================== -->
+<style>
+.banner.home .bg{width:52%;background-position:65% 30%}
+@media(min-width:601px){.banner.home .txt{max-width:min(720px,62%)}}
+.banner h1 .ul{position:relative;white-space:nowrap;color:inherit}
+.banner h1 .ul::after{content:"";position:absolute;left:0;right:6%;bottom:-4px;height:6px;border-radius:6px;background:var(--red);transform:rotate(-1.5deg)}
+@media(max-width:600px){.banner.home .bg{width:100%;background-position:70% 25%}}
+</style>
+<div class="wrap wide layout">
+<main class="content" id="home">
+  <section class="banner home" aria-label="Welcome">
+    <div class="bg" style="background-image:url('images/home/portrait.jpg')" role="img" aria-label="Per Gammerath"></div>
+    <div class="txt">
+      <h1>Welcome to my <span>creative</span> <span class="ul">universe!</span></h1>
+      <p>I'm <strong>Per Gammerath</strong> – a creative soul, graphic designer, 3D artist and DIY enthusiast. Here you'll find a mix of projects, ideas and inspiration.</p>
+      <a class="btn" href="about.html">Learn more about me <svg class="ico"><use href="#i-arrow"/></svg></a>
+    </div>
+  </section>
+
+<!-- ===================== TOPIC TILES ===================== -->
+<style>
+.tiles{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.tile{position:relative;grid-column:span 4;aspect-ratio:16/8.5;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);color:#fff;isolation:isolate}
+.tiles .tile:nth-child(n+4){grid-column:span 3;aspect-ratio:16/10}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .5s}
+.tile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 30%,rgba(5,7,12,.88))}
+.tile:hover img{transform:scale(1.06)}
+.tile:hover{border-color:rgba(255,74,58,.6)}
+.tile .lbl{position:absolute;left:16px;right:14px;bottom:12px;display:flex;align-items:flex-end;gap:12px;font-size:clamp(16px,1.6vw,19px);font-weight:500;line-height:1.2}
+.tile .lbl .ico{width:30px;height:30px;stroke-width:1.6}
+.tile .lbl span{flex:1}
+.tile .lbl .go{width:20px;height:20px;transition:transform .2s}
+.tile:hover .go{transform:translateX(4px);color:var(--red2)}
+@media(max-width:800px){.tiles .tile,.tiles .tile:nth-child(n+4){grid-column:span 6;aspect-ratio:16/10}}
+@media(max-width:600px){.tile .lbl .ico{width:24px;height:24px}}
+@media(max-width:420px){.tiles .tile,.tiles .tile:nth-child(n+4){grid-column:span 12;aspect-ratio:16/8}}
+</style>
+  <section class="tiles" id="tiles" aria-label="Topics"></section>
+</main>
+
+<!-- ===================== RIGHT INFO PANEL ===================== -->
+  <aside class="info">
+      <p class="quote">“Create<br>Explore<br>Enjoy!”</p>
+      <hr>
+      <div>
+        <h2>Latest News</h2>
+        <ul id="newsList"></ul>
+      </div>
+    </aside>
+</div>
+
+<div id="site-footer"></div>
+
+<script src="js/site.js"></script>
+<script>
+{
+  const {NAV, esc, icon, fmtDate} = PV;
+
+  /* ---- CONTENT: edit these arrays to change tiles and news ---- */
+  const TOPICS = [
+    {id:'modeling',    title:'3D Modeling & Printing',     icon:'box',    img:'images/home/tile-3d.jpg'},
+    {id:'software',    title:'Software & App Development', icon:'code',   img:'images/home/tile-software.jpg'},
+    {id:'photography', title:'Photography & Graphics',     icon:'camera', img:'images/home/tile-photo.jpg'},
+    {id:'music',       title:'Music',                      icon:'music',  img:'images/home/tile-music.jpg'},
+    {id:'games',       title:'Games',                      icon:'game',   img:'images/home/tile-games.jpg'},
+    {id:'handicraft',  title:'Handicraft',                 icon:'tool',   img:'images/home/tile-handicraft.jpg'},
+    {id:'drawings',    title:'Drawings',                   icon:'pen',    img:'images/home/tile-drawings.jpg'},
+  ];
+  const NEWS = [
+    {title:'New 3D project – Medieval House',   date:'2026-11-29', img:'images/home/news-house.jpg',  href:'3d-modeling.html'},
+    {title:'FileRaptor 1.0 – Ready for testing', date:'2026-11-20', img:'images/home/news-folder.jpg', href:'software.html'},
+  ];
+
+  // a tile links to its page from the main menu, or shows "coming soon"
+  const hrefFor = id => NAV.find(n => n.id === id)?.href;
+  const linkAttr = (href, label) => href ? `href="${esc(href)}"` : `href="#" data-soon="${esc(label)}"`;
+
+  document.getElementById('tiles').innerHTML = TOPICS.map(t => `
+    <a class="tile" ${linkAttr(hrefFor(t.id), t.title)}>
+      <img src="${esc(t.img)}" alt="" loading="lazy">
+      <div class="lbl">${icon(t.icon)}<span>${esc(t.title)}</span>${icon('arrow','go')}</div>
+    </a>`).join('');
+
+  document.getElementById('newsList').innerHTML = NEWS.map(n => `
+    <li><a ${linkAttr(n.href, n.title)}><img class="thumb" src="${esc(n.img)}" alt="">
+      <span><b>${esc(n.title)}</b><time datetime="${esc(n.date)}">${esc(fmtDate(n.date))}</time></span></a></li>`).join('');
+
+  PV.addSearch(NEWS.map(n => ({title:n.title, href:n.href, icon:'arrow'})));
+}
+</script>
+</body>
+</html>

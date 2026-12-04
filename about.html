@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About me – Pega Vision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="about">
+
+<div id="site-header"></div>
+
+<div class="wrap wide layout">
+<main class="content" id="top">
+
+<!-- ===================== BANNER: portrait + intro ===================== -->
+<style>
+.me{position:relative;border-radius:18px;overflow:hidden;min-height:300px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr) minmax(0,.6fr);align-items:center;background:#0d1016;box-shadow:var(--shadow);color:#f2f3f5}
+.me::before{content:"";position:absolute;top:0;bottom:0;right:0;width:40%;background:url(images/about/lighthouse.jpg) center 22%/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%);opacity:.8}
+.me>*{position:relative}
+.me .portrait{align-self:stretch;-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent);mask-image:linear-gradient(90deg,#000 55%,transparent)}
+.me .portrait img{width:100%;height:100%;object-fit:cover;object-position:left center}
+.me .txt{padding:28px 20px}
+.me h1{font:700 clamp(36px,4.4vw,60px)/1.05 var(--hand);margin:0 0 12px}
+.me h1 span{color:var(--red2)}
+.me p{margin:0 0 18px;color:#d6d9df;max-width:52ch}
+@media(max-width:900px){.me{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.me::before{width:100%;opacity:.3}}
+@media(max-width:600px){.me{grid-template-columns:1fr}.me .portrait{height:260px;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}.me .portrait img{object-position:30% 20%}.me .txt{padding:4px 20px 22px}}
+</style>
+<section class="me">
+  <div class="portrait"><img src="images/about/portrait.jpg" alt="Per Gammerath"></div>
+  <div class="txt">
+    <h1><span>About</span> me</h1>
+    <p>I'm <strong>Per Gammerath</strong> – a creative soul, graphic designer, 3D artist and DIY enthusiast, living on Bornholm in Denmark.</p>
+    <a class="btn" href="#interests">See what I do <svg class="ico"><use href="#i-arrow"/></svg></a>
+  </div>
+</section>
+
+<!-- ===================== MY STORY ===================== -->
+<style>
+.block{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(20px,3vw,32px);box-shadow:var(--shadow)}
+.block h2{font-size:22px;font-weight:600;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.block h2 .ico{width:22px;height:22px;color:var(--red2)}
+.story{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center}
+.story p{margin:0 0 14px;max-width:68ch;color:var(--ink)}
+.story p:last-of-type{margin-bottom:0}
+.story blockquote{margin:0;font:700 30px/1.2 var(--hand);text-align:center;transform:rotate(-4deg)}
+.story blockquote::after{content:"";display:block;width:50%;height:4px;margin:10px auto 0;background:var(--red);border-radius:4px;transform:rotate(-3deg)}
+.info .find{gap:0;margin-left:-8px}.info .find a{width:39px}
+.note{font-size:13px;color:var(--muted);margin:14px 0 0}
+@media(max-width:760px){.story{grid-template-columns:1fr}}
+</style>
+<section class="block">
+  <div class="story">
+    <div>
+      <h2><svg class="ico"><use href="#i-user"/></svg>My story</h2>
+      <p>I have always been happiest when I'm making something – whether it's a logo, a 3D scene, a small app or a piece of wood on the workbench. Graphic design was where it started, and curiosity has pulled me into one new field after another ever since.</p>
+      <p>Living on Bornholm gives me light, coast and quiet, and a lot of what I make is inspired by the island. This website is where I collect it all: finished projects, experiments, tools and the things I learn along the way.</p>
+    </div>
+    <blockquote>“Turning ideas<br>into reality”</blockquote>
+  </div>
+  <p class="note">The story and the value texts are placeholders based on what's already on the site – replace them with your own words.</p>
+</section>
+
+<!-- ===================== WHAT I DO (links to every topic page) ===================== -->
+<style>
+.do{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:4px}
+.do a{display:flex;gap:12px;align-items:center;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);transition:border-color .2s,transform .2s}
+.do a:hover{border-color:rgba(255,74,58,.6);transform:translateY(-2px)}
+.do img,.do .noimg{width:64px;height:48px;border-radius:8px;object-fit:cover;flex:none}
+.do .noimg{display:grid;place-items:center;background:radial-gradient(90% 90% at 70% 20%,rgba(217,36,27,.7),#1b202b)}
+.do .noimg .ico{color:#fff}
+.do b{display:flex;align-items:center;gap:6px;font-weight:600;font-size:15px}
+.do b .ico{width:15px;height:15px;color:var(--red2)}
+.do small{display:block;color:var(--muted);font-size:13px;line-height:1.35;margin-top:2px}
+</style>
+<section class="block" id="interests">
+  <h2><svg class="ico"><use href="#i-heart"/></svg>What I do</h2>
+  <div class="do" id="doList"></div>
+</section>
+
+<!-- ===================== VALUES ===================== -->
+<style>
+.values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.value{padding:18px;border-radius:12px;background:var(--panel2);border:1px solid var(--line)}
+.value .ico{width:28px;height:28px;color:var(--red2);margin-bottom:8px}
+.value h3{margin:0 0 4px;font-size:17px}
+.value p{margin:0;font-size:14px;color:var(--muted)}
+@media(max-width:700px){.values{grid-template-columns:1fr}}
+</style>
+<section class="block">
+  <h2><svg class="ico"><use href="#i-award"/></svg>Creative. Curious. Optimistic.</h2>
+  <div class="values">
+    <div class="value"><svg class="ico"><use href="#i-pen"/></svg><h3>Creative</h3><p>I like turning a rough idea into something you can see, use or hold.</p></div>
+    <div class="value"><svg class="ico"><use href="#i-search"/></svg><h3>Curious</h3><p>New tools and techniques are a reason to try, not a reason to wait.</p></div>
+    <div class="value"><svg class="ico"><use href="#i-sun"/></svg><h3>Optimistic</h3><p>Most projects work out in the end – the experiments that don't are part of the fun.</p></div>
+  </div>
+</section>
+</main>
+
+<!-- ===================== RIGHT INFO PANEL ===================== -->
+<aside class="info" id="contact-info">
+  <div>
+    <h2>About Me</h2>
+    <ul>
+      <li><svg class="ico"><use href="#i-user"/></svg>Per Gammerath</li>
+      <li><svg class="ico"><use href="#i-pin"/></svg>Bornholm, Denmark</li>
+      <li><svg class="ico"><use href="#i-heart"/></svg>Creative. Curious. Optimistic.</li>
+    </ul>
+  </div>
+  <hr>
+  <div>
+    <h2>Find me</h2>
+    <div class="social find" id="findMe"></div>
+  </div>
+  <hr>
+  <div>
+    <h2>Say hello</h2>
+    <p>Questions, ideas or a project you'd like to talk about? I'd love to hear from you.</p>
+  </div>
+  <a class="btn" href="#" data-soon="Contact" style="justify-content:center">Contact me <svg class="ico"><use href="#i-chat"/></svg></a>
+</aside>
+</div>
+
+<div id="site-footer"></div>
+
+<script src="js/site.js"></script>
+<script>
+{
+  const {NAV, esc, icon} = PV;
+  /* ---- one line per topic; the link comes from the main menu in js/site.js ---- */
+  const DO = [
+    {id:'modeling',    text:'Models, renders and 3D printing',     img:'images/about/3d-modeling.jpg'},
+    {id:'animation',   text:'Bringing my models to life',          img:null},
+    {id:'software',    text:'Apps and tools I have built',         img:'images/about/software.jpg'},
+    {id:'photography', text:'Photos and graphic design',           img:'images/about/photography.jpg'},
+    {id:'music',       text:'Tracks, sounds and records',          img:'images/about/music.jpg'},
+    {id:'games',       text:'Prototypes and favourite games',      img:'images/about/games.jpg'},
+    {id:'handicraft',  text:'Woodwork and DIY builds',             img:'images/about/handicraft.jpg'},
+    {id:'drawings',    text:'Pencil, ink and digital sketches',    img:'images/about/drawings.jpg'},
+  ];
+  /* social icons come from SOCIAL in js/site.js, so they match the footer */
+  document.getElementById('findMe').innerHTML = PV.SOCIAL.map(s =>
+    `<a href="${esc(s.href)}" aria-label="${esc(s.label)}">${icon(s.icon)}</a>`).join('');
+
+  document.getElementById('doList').innerHTML = DO.map(d => {
+    const n = NAV.find(x => x.id === d.id);
+    return `<a href="${esc(n.href)}">
+      ${d.img ? `<img src="${esc(d.img)}" alt="" loading="lazy">` : `<span class="noimg">${icon(n.icon)}</span>`}
+      <span><b>${icon(n.icon)}${esc(n.label)}</b><small>${esc(d.text)}</small></span></a>`;
+  }).join('');
+}
+</script>
+</body>
+</html>
