@@ -1,0 +1,183 @@
+/* ==========================================================
+   PEGA VISION – category page template
+   Builds a whole category page (banner, filters, cards, pages,
+   popup, right-hand panel) from window.PAGE, which each page
+   sets in a small <script> before loading this file.
+
+   window.PAGE = {
+     title:'3D Modeling', accent:'3D',          // accent = red part of the title
+     intro:'Line one.<br>Line two.',            // text under the title (may use <br>)
+     cta:'About my 3D work',                    // banner button text
+     banner:'images/3d-modeling/banner.jpg',    // optional; without it a drawn banner is used
+     icon:'box',                                // icon name from js/site.js
+     categories:['Architecture', ...],          // filter buttons ("All" is added)
+     projects:[{title, desc, cat, tool, date:'YYYY-MM-DD', views, img}],  // views + img optional
+     about:{title:'About 3D Modeling', text:'...'},
+     tools:[{name:'Blender', img:'images/icons/blender.jpg', icon:'layers'}],  // img = real logo (shown if given), else line icon
+     panelImg:{src:'...', alt:'...'},           // optional picture at the bottom of the panel
+     sampleNote:'...',                          // optional small note under the cards
+     perPage:8,
+   }
+   ========================================================== */
+(function () {
+  const P = window.PAGE, {esc, icon} = PV;
+  const perPage = P.perPage || 8;
+  const HUES = [4, 215, 22, 350, 200, 12];   // warm reds/oranges + blues, to match the site colours
+  const hasViews = P.projects.some(p => p.views != null);
+  const titleHTML = P.accent && P.title.startsWith(P.accent)
+    ? `<span>${esc(P.accent)}</span>${esc(P.title.slice(P.accent.length))}` : esc(P.title);
+  const art = (p, i) => p.img
+    ? `<img src="${esc(p.img)}" alt="" loading="lazy">`
+    : `<div class="ph" style="--h:${HUES[i % HUES.length]}">${icon(P.icon)}</div>`;
+
+  document.getElementById('page').outerHTML = `
+  <div class="wrap wide layout">
+    <main class="content" id="top">
+      <section class="banner ${P.banner ? '' : 'noimg'}">
+        <div class="bg" ${P.banner ? `style="background-image:url('${esc(P.banner)}')"` : ''}></div>
+        ${P.banner ? '' : icon(P.icon, 'big')}
+        <div class="txt">
+          <h1>${titleHTML}</h1>
+          <p>${P.intro}</p>
+          <a class="btn" href="#about">${esc(P.cta || 'About this topic')} ${icon('arrow')}</a>
+        </div>
+      </section>
+
+      <section class="bar" id="gallery" aria-label="Filter and sort">
+        <div class="chips" id="chips"></div>
+        <div class="views" aria-label="Layout">
+          <button id="gridBtn" aria-pressed="true" aria-label="Grid view">${icon('grid')}</button>
+          <button id="listBtn" aria-pressed="false" aria-label="List view">${icon('list')}</button>
+        </div>
+        <label class="sort">
+          <select id="sort" aria-label="Sort projects">
+            <option value="new">Sort by: Newest</option>
+            <option value="old">Sort by: Oldest</option>
+            ${hasViews ? '<option value="views">Sort by: Most viewed</option>' : ''}
+            <option value="name">Sort by: Name A–Z</option>
+          </select>${icon('down')}
+        </label>
+      </section>
+
+      <section class="cards" id="cards" aria-live="polite"></section>
+      <div class="foot-row">
+        <p class="count" id="count"></p>
+        <nav class="pages" id="pages" aria-label="Pages"></nav>
+      </div>
+      ${P.sampleNote ? `<p class="sample">${esc(P.sampleNote)}</p>` : ''}
+    </main>
+
+    <aside class="info" id="about">
+      <div>
+        <h2>${esc(P.about.title)}</h2>
+        <p>${esc(P.about.text)}</p>
+      </div>
+      ${P.tools && P.tools.length ? `<hr>
+      <div>
+        <h2>My Tools</h2>
+        <ul>${P.tools.map(t => `<li>${t.img ? `<img class="logo20" src="${esc(t.img)}" alt="">` : icon(t.icon || P.icon)}${esc(t.name)}</li>`).join('')}</ul>
+      </div>` : ''}
+      ${P.panelImg ? `<img class="pic" src="${esc(P.panelImg.src)}" alt="${esc(P.panelImg.alt || '')}">` : ''}
+    </aside>
+  </div>
+
+  <dialog class="detail" id="detail" aria-labelledby="dTitle">
+    <button class="ibtn x" id="dClose" aria-label="Close">${icon('x')}</button>
+    <div id="dArt"></div>
+    <div class="d-body">
+      <span class="tag" id="dCat"></span>
+      <h2 id="dTitle"></h2>
+      <p id="dDesc"></p>
+      <div class="meta" id="dMeta"></div>
+    </div>
+  </dialog>`;
+
+  /* ---- state + rendering ---- */
+  const state = {cat:'All', sort:'new', page:1, view:'grid'};
+  try { state.view = localStorage.getItem('pv-view') || 'grid'; } catch (e) {}
+  const $ = id => document.getElementById(id);
+  const fmtViews = n => n >= 1000 ? (n / 1000).toFixed(1).replace('.0', '') + 'k' : String(n);
+  const metaHTML = p => `
+    <span>${icon(P.icon)}${esc(p.tool)}</span>
+    <span>${icon('calendar')}<time datetime="${esc(p.date)}">${esc(p.date)}</time></span>
+    ${p.views != null ? `<span>${icon('eye')}${esc(fmtViews(p.views))}</span>` : ''}`;
+  const sorters = {
+    new:   (a, b) => b.date.localeCompare(a.date),
+    old:   (a, b) => a.date.localeCompare(b.date),
+    views: (a, b) => (b.views || 0) - (a.views || 0),
+    name:  (a, b) => a.title.localeCompare(b.title),
+  };
+  const indexOf = p => P.projects.indexOf(p);
+
+  $('chips').innerHTML = ['All', ...P.categories].map(c =>
+    `<button class="chip" data-cat="${esc(c)}" aria-pressed="${c === 'All'}">${esc(c)}</button>`).join('');
+
+  let shown = [];
+  function render() {
+    const list = P.projects.filter(p => state.cat === 'All' || p.cat === state.cat).sort(sorters[state.sort]);
+    const pages = Math.max(1, Math.ceil(list.length / perPage));
+    state.page = Math.min(state.page, pages);
+    const start = (state.page - 1) * perPage;
+    shown = list.slice(start, start + perPage);
+
+    const cards = $('cards');
+    cards.classList.toggle('list', state.view === 'list');
+    cards.innerHTML = shown.length ? shown.map((p, i) => `
+      <button class="card" data-i="${i}" aria-label="Open ${esc(p.title)}">
+        <div class="pic">${art(p, indexOf(p))}</div>
+        <div class="body">
+          <div class="txt"><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p></div>
+          <div class="meta">${metaHTML(p)}</div>
+          <span class="open">${icon('arrow')}</span>
+        </div>
+      </button>`).join('')
+      : `<p class="empty">${state.cat === 'All' ? 'Projects are on their way – check back soon.' : `No ${esc(state.cat.toLowerCase())} projects yet – check back soon.`}</p>`;
+
+    $('count').textContent = list.length
+      ? `Showing ${start + 1}–${start + shown.length} of ${list.length} project${list.length > 1 ? 's' : ''}` : '';
+
+    $('pages').innerHTML = pages < 2 ? '' :
+      `<button data-p="${state.page - 1}" ${state.page === 1 ? 'disabled' : ''} aria-label="Previous page">${icon('left')}</button>` +
+      Array.from({length: pages}, (_, i) => `<button data-p="${i + 1}" ${i + 1 === state.page ? 'aria-current="page"' : ''}>${i + 1}</button>`).join('') +
+      `<button data-p="${state.page + 1}" ${state.page === pages ? 'disabled' : ''} aria-label="Next page">${icon('right')}</button>`;
+
+    $('gridBtn').setAttribute('aria-pressed', state.view === 'grid');
+    $('listBtn').setAttribute('aria-pressed', state.view === 'list');
+  }
+
+  /* ---- events ---- */
+  $('chips').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    state.cat = b.dataset.cat; state.page = 1;
+    document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b));
+    render();
+  });
+  $('sort').addEventListener('change', e => { state.sort = e.target.value; state.page = 1; render(); });
+  const setView = v => { state.view = v; try { localStorage.setItem('pv-view', v); } catch (e) {} render(); };
+  $('gridBtn').addEventListener('click', () => setView('grid'));
+  $('listBtn').addEventListener('click', () => setView('list'));
+  $('pages').addEventListener('click', e => {
+    const b = e.target.closest('button[data-p]'); if (!b || b.disabled) return;
+    state.page = Number(b.dataset.p); render();
+    $('gallery').scrollIntoView({behavior:'smooth', block:'start'});
+  });
+
+  /* ---- detail popup ---- */
+  const dlg = $('detail');
+  $('cards').addEventListener('click', e => {
+    const c = e.target.closest('.card'); if (!c) return;
+    const p = shown[Number(c.dataset.i)];
+    $('dArt').innerHTML = p.img ? `<img src="${esc(p.img)}" alt="${esc(p.title)}">` : art(p, indexOf(p));
+    $('dCat').textContent = p.cat; $('dTitle').textContent = p.title; $('dDesc').textContent = p.desc;
+    $('dMeta').innerHTML = metaHTML(p);
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+  });
+  $('dClose').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+  /* ---- add this page's projects to the header search ---- */
+  const here = location.pathname.split('/').pop() || 'index.html';
+  PV.addSearch(P.projects.map(p => ({title:p.title, href:`${here}#gallery`, icon:P.icon})));
+
+  render();
+})();
