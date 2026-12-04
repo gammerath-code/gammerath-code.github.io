@@ -3,8 +3,8 @@
    Builds a whole topic page (banner, filters, cards, pages, popup,
    right-hand panel) from the page's data file in content/.
 
-   The page's HTML only needs:
-     <body data-page="modeling" data-content="content/3d-modeling.json">
+   Used by topic.html: topic.html?page=NAME shows content/topics/NAME.json.
+   New topic pages are created in Pages CMS (Topic pages → Add).
 
    Data file fields (edit them in Pages CMS, or by hand):
      title, accent        page title; accent = the word shown in red
@@ -23,11 +23,15 @@
 (function () {
   const {esc, icon} = PV;
   const host = document.getElementById('page');
-  PV.load(document.body.dataset.content).then(build).catch(err => PV.loadFailed(host, err));
+  const contentFile = document.body.dataset.content;
+  const notFound = () => { host.outerHTML = `<div class="wrap wide layout"><main class="content"><p class="load-error">This page doesn't exist (any more). <a href="index.html">Go to the home page</a></p></main></div>`; };
+  if (!contentFile) notFound();
+  else PV.load(contentFile).then(build).catch(err => /\s404$/.test(err.message) ? notFound() : PV.loadFailed(host, err));
 
   function build(P) {
   if (P.title) document.title = P.title + ' – Pega Vision';
-  P.projects = P.projects || []; P.categories = P.categories || []; P.about = P.about || {title:'', text:''};
+  P.projects = (P.projects || []).filter(Boolean); P.categories = (P.categories || []).filter(Boolean);
+  P.about = P.about || {title:'', text:''}; P.icon = P.icon || 'folder'; P.title = P.title || 'New page';
   const perPage = Number(P.perPage) || 8;
   const HUES = [4, 215, 22, 350, 200, 12];   // warm reds/oranges + blues, to match the site colours
   const hasNum = v => v !== '' && v != null && !isNaN(v);
@@ -183,7 +187,7 @@
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 
   /* ---- add this page's projects to the header search ---- */
-  const here = location.pathname.split('/').pop() || 'index.html';
+  const here = (location.pathname.split('/').pop() || 'topic.html') + location.search;
   PV.addSearch(P.projects.map(p => ({title:p.title, href:`${here}#gallery`, icon:P.icon})));
 
   render();

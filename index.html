@@ -68,11 +68,11 @@
 <script src="js/site.js"></script>
 <script>
 {
-  const {NAV, esc, icon, fmtDate, src, url, fmt} = PV;
+  const {esc, icon, fmtDate, src, fmt, pageHref, slugOf} = PV;
   const $ = id => document.getElementById(id);
-  const navFor = id => NAV.find(n => n.id === id) || {};
 
-  PV.load('content/home.json').then(C => {
+  Promise.all([PV.load('content/home.json'), PV.menu]).then(([C, menu]) => {
+    const navFor = p => menu.find(m => m.slug === slugOf(p)) || {icon: 'folder', href: pageHref(p)};
     const b = C.banner || {};
     if (b.image) $('homeBg').style.backgroundImage = `url('${src(b.image)}')`;
     $('homeTxt').innerHTML = `
@@ -94,9 +94,9 @@
 
     const news = (C.news || []).slice().sort((x, y) => String(y.date || '').localeCompare(String(x.date || '')));
     $('newsList').innerHTML = news.map(n => `
-      <li><a href="${esc(url(n.link) || '#')}">${n.image ? `<img class="thumb" src="${esc(src(n.image))}" alt="">` : ''}
+      <li><a href="${esc(n.link ? pageHref(n.link) : '#')}">${n.image ? `<img class="thumb" src="${esc(src(n.image))}" alt="">` : ''}
         <span><b>${esc(n.title)}</b>${n.date ? `<time datetime="${esc(n.date)}">${esc(fmtDate(n.date))}</time>` : ''}</span></a></li>`).join('');
-    PV.addSearch(news.map(n => ({title:n.title, href:url(n.link), icon:'arrow'})));
+    PV.addSearch(news.map(n => ({title:n.title, href:n.link ? pageHref(n.link) : 'index.html', icon:'arrow'})));
   }).catch(err => PV.loadFailed($('homeTxt'), err));
 }
 </script>

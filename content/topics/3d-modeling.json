@@ -3,7 +3,7 @@
   "accent": "3D",
   "intro": "A selection of my 3D graphics, models and renders.\nCreated with Cinema 4D, Blender, SketchUp and more.",
   "cta": "About my 3D work",
-  "banner": "/images/3d-modeling/497014493-10162724271212829-2572150234663548108-n.jpg",
+  "banner": "/images/497014493-10162724271212829-2572150234663548108-n.jpg",
   "icon": "box",
   "categories": [
     "Architecture",
@@ -20,7 +20,7 @@
       "cat": "Objects",
       "tool": "C4D",
       "date": "",
-      "img": "/images/3d-modeling/796940818-10164886671802829-8117810168135355035-n.jpg"
+      "img": "/images/796940818-10164886671802829-8117810168135355035-n.jpg"
     },
     {
       "title": "Robot Buddy",
@@ -28,7 +28,7 @@
       "cat": "Objects",
       "tool": "C4D",
       "date": "",
-      "img": "/images/3d-modeling/829147890-10164989629542829-1745085719004620511-n.jpg"
+      "img": "/images/829147890-10164989629542829-1745085719004620511-n.jpg"
     },
     {
       "title": "Vintage phone",
@@ -36,7 +36,7 @@
       "cat": "Objects",
       "tool": "C4D",
       "date": "",
-      "img": "/images/3d-modeling/512698587-10162911435487829-3719737106419816993-n.jpg"
+      "img": "/images/512698587-10162911435487829-3719737106419816993-n.jpg"
     }
   ],
   "about": {

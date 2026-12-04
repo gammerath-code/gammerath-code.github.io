@@ -4,27 +4,17 @@
    the menu, search, light/dark switch and "coming soon" toast.
 
    A page only needs:
-     <body data-page="home">          (id from NAV below)
+     <body data-page="home">          (home, about, or a topic page's name)
      <div id="site-header"></div> ... <div id="site-footer"></div>
      <script src="js/site.js"></script>  before its own script
 
    Texts and pictures live in the content/ folder (edited with Pages CMS).
-   Social links and the copyright line come from content/site.json.
+   The menu, social links and copyright line come from content/site.json.
+   Topic pages are files in content/topics/; topic.html?page=NAME shows
+   content/topics/NAME.json.
    ========================================================== */
 (function () {
 
-  /* ---- MAIN MENU: add a page by giving it an href ---- */
-  const NAV = [
-    {id:'home',        label:'Home',        icon:'home',   href:'index.html'},
-    {id:'modeling',    label:'3D Modeling', icon:'box',    href:'3d-modeling.html'},
-    {id:'animation',   label:'Animation',   icon:'film',   href:'animation.html'},
-    {id:'software',    label:'Software',    icon:'code',   href:'software.html'},
-    {id:'photography', label:'Photography', icon:'camera', href:'photography.html'},
-    {id:'music',       label:'Music',       icon:'music',  href:'music.html'},
-    {id:'games',       label:'Games',       icon:'game',   href:'games.html'},
-    {id:'handicraft',  label:'Handicraft',  icon:'tool',   href:'handicraft.html'},
-    {id:'drawings',    label:'Drawings',    icon:'pen',    href:'drawings.html'},
-  ];
 
   /* ---- ICON SET (Feather-style line icons) ---- */
   const ICONS = {
@@ -106,8 +96,18 @@
   };
   const siteData = load('content/site.json').catch(err => { console.error(err); return {social: [], copyright: 'Pega Vision'}; });
 
-  const searchItems = [...NAV.map(n => ({title:n.label, href:n.href, icon:n.icon})), {title:'About me', href:'about.html', icon:'user'}];
-  window.PV = { NAV, esc, icon, fmtDate, toast, src, url, fmt, paras, titleHTML, load, loadFailed, siteData, addSearch: items => searchItems.push(...items) };
+  /* topic pages: content/topics/NAME.json is shown at topic.html?page=NAME */
+  const slugOf = p => String(p || '').split('/').pop().replace(/\.json$/i, '');
+  const pageHref = p => slugOf(p) ? `topic.html?page=${encodeURIComponent(slugOf(p))}` : '#';
+  // the main menu, from content/site.json; Home always comes first
+  const menu = siteData.then(d => (d.menu || []).filter(m => m && m.page).map(m => ({
+    slug: slugOf(m.page), label: m.label || slugOf(m.page), icon: m.icon || 'folder', href: pageHref(m.page)})));
+  const menuFor = p => menu.then(list => list.find(m => m.slug === slugOf(p)) || {slug: slugOf(p), label: slugOf(p), icon: 'folder', href: pageHref(p)});
+
+  const searchItems = [{title:'Home', href:'index.html', icon:'home'}, {title:'About me', href:'about.html', icon:'user'}];
+  menu.then(list => searchItems.push(...list.map(m => ({title:m.label, href:m.href, icon:m.icon}))));
+  window.PV = { esc, icon, fmtDate, toast, src, url, fmt, paras, titleHTML, load, loadFailed, siteData,
+                slugOf, pageHref, menu, menuFor, addSearch: items => searchItems.push(...items) };
 
   /* ---- inject icon sprite ---- */
   const sprite = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -116,8 +116,8 @@
   sprite.innerHTML = Object.entries(ICONS).map(([k, v]) => `<symbol id="i-${k}" viewBox="0 0 24 24">${v}</symbol>`).join('');
   document.body.prepend(sprite);
 
-  const page = document.body.dataset.page || 'home';
-  const link = n => n.href ? `href="${n.href}"` : `href="#" data-soon="${esc(n.label)}"`;
+  const page = () => document.body.dataset.page || 'home';
+  const navLink = (href, ic, label, on) => `<a href="${esc(href)}"${on ? ' class="on" aria-current="page"' : ''}>${icon(ic)}${esc(label)}</a>`;
 
   /* ---- header ---- */
   const header = document.getElementById('site-header');
@@ -129,7 +129,7 @@
         <img class="logo-light" src="images/icons/logo-light.png" alt="Pega Vision">
       </a>
       <nav class="nav" id="nav" aria-label="Main">
-        ${NAV.map(n => `<a ${link(n)} class="${n.id === page ? 'on' : ''}" ${n.id === page ? 'aria-current="page"' : ''}>${icon(n.icon)}${n.label}</a>`).join('')}
+        ${navLink('index.html', 'home', 'Home', page() === 'home')}
       </nav>
       <div class="tools">
         <button class="ibtn" id="searchBtn" aria-label="Search" aria-expanded="false">${icon('search')}</button>
@@ -172,6 +172,8 @@
   const setMenu = open => { nav.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); menuBtn.innerHTML = icon(open ? 'x' : 'menu'); };
   menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
   nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  // topic pages are added to the menu once content/site.json has loaded
+  menu.then(list => nav.insertAdjacentHTML('beforeend', list.map(m => navLink(m.href, m.icon, m.label, m.slug === page())).join('')));
 
   /* ---- light / dark (remembered) ---- */
   const themeBtn = document.getElementById('themeBtn');

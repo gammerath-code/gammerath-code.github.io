@@ -121,11 +121,11 @@
 <script src="js/site.js"></script>
 <script>
 {
-  const {NAV, esc, icon, src, url, fmt, paras} = PV;
+  const {esc, icon, src, url, fmt, paras, slugOf, pageHref} = PV;
   const $ = id => document.getElementById(id);
   const text = (id, t) => { $(id).textContent = t || ''; };
 
-  PV.load('content/about.json').then(C => {
+  Promise.all([PV.load('content/about.json'), PV.menu]).then(([C, menu]) => {
     const b = C.banner || {}, st = C.story || {}, it = C.interests || {}, va = C.values || {}, pa = C.panel || {};
 
     // banner
@@ -146,7 +146,7 @@
     // what I do – each item links to its page from the main menu
     text('doTitle', it.title);
     $('doList').innerHTML = (it.items || []).map(d => {
-      const n = NAV.find(x => x.id === d.page) || {label: d.page, icon: 'arrow', href: '#'};
+      const n = menu.find(m => m.slug === slugOf(d.page)) || {label: slugOf(d.page), icon: 'folder', href: pageHref(d.page)};
       return `<a href="${esc(n.href)}">
         ${d.image ? `<img src="${esc(src(d.image))}" alt="" loading="lazy">` : `<span class="noimg">${icon(n.icon)}</span>`}
         <span><b>${icon(n.icon)}${esc(n.label)}</b><small>${esc(d.text)}</small></span></a>`;

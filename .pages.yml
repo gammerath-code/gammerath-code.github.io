@@ -1,89 +1,21 @@
 # Pages CMS settings for the Pega Vision website.
 # Sign in at https://app.pagescms.org with GitHub and pick this repository.
 # Each entry below becomes a form; saving writes the matching file in content/.
-# Pictures you upload go into the page's own folder under images/.
+# Topic pages are a list (content/topics/): a new one is shown at topic.html?page=<file name>.
+# The menu is in Site settings. All pictures go into images/ (program logos in images/icons/).
 
 media:
-- name: home
-  label: Home pictures
-  input: images/home
-  output: /images/home
-  categories:
-  - image
-  rename: safe
-- name: about
-  label: About pictures
-  input: images/about
-  output: /images/about
-  categories:
-  - image
-  rename: safe
-- name: 3d-modeling
-  label: 3D Modeling pictures
-  input: images/3d-modeling
-  output: /images/3d-modeling
-  categories:
-  - image
-  rename: safe
-- name: animation
-  label: Animation pictures
-  input: images/animation
-  output: /images/animation
-  categories:
-  - image
-  rename: safe
-- name: software
-  label: Software pictures
-  input: images/software
-  output: /images/software
-  categories:
-  - image
-  rename: safe
-- name: photography
-  label: Photography pictures
-  input: images/photography
-  output: /images/photography
-  categories:
-  - image
-  rename: safe
-- name: music
-  label: Music pictures
-  input: images/music
-  output: /images/music
-  categories:
-  - image
-  rename: safe
-- name: games
-  label: Games pictures
-  input: images/games
-  output: /images/games
-  categories:
-  - image
-  rename: safe
-- name: handicraft
-  label: Handicraft pictures
-  input: images/handicraft
-  output: /images/handicraft
-  categories:
-  - image
-  rename: safe
-- name: drawings
-  label: Drawings pictures
-  input: images/drawings
-  output: /images/drawings
-  categories:
-  - image
-  rename: safe
-- name: icons
-  label: Icons and logos
-  input: images/icons
-  output: /images/icons
+- name: images
+  label: Pictures
+  input: images
+  output: /images
   extensions:
-  - png
   - jpg
   - jpeg
-  - svg
+  - png
+  - gif
   - webp
+  - svg
   rename: safe
 settings:
   content:
@@ -121,7 +53,7 @@ content:
       label: Picture
       type: image
       options:
-        media: home
+        media: images
       description: Shown on the right of the banner.
   - name: tiles
     label: Topic tiles
@@ -129,25 +61,11 @@ content:
     fields:
     - name: page
       label: Opens page
-      type: select
+      type: reference
       options:
-        values:
-        - value: modeling
-          label: 3D Modeling
-        - value: animation
-          label: Animation
-        - value: software
-          label: Software
-        - value: photography
-          label: Photography
-        - value: music
-          label: Music
-        - value: games
-          label: Games
-        - value: handicraft
-          label: Handicraft
-        - value: drawings
-          label: Drawings
+        collection: topics
+        label: '{fields.title}'
+        search: title
     - name: title
       label: Text on the tile
       type: string
@@ -155,11 +73,12 @@ content:
       label: Picture
       type: image
       options:
-        media: home
+        media: images
     list:
       collapsible:
         collapsed: true
         summary: '{title}'
+    description: The icon on each tile is the one chosen for that page in Site settings → Menu.
   - name: quote
     label: Quote (top right)
     type: text
@@ -180,32 +99,15 @@ content:
       label: Picture
       type: image
       options:
-        media: home
+        media: images
     - name: link
       label: Opens page
-      type: select
+      type: reference
       options:
-        values:
-        - value: index.html
-          label: Home
-        - value: about.html
-          label: About me
-        - value: 3d-modeling.html
-          label: 3D Modeling
-        - value: animation.html
-          label: Animation
-        - value: software.html
-          label: Software
-        - value: photography.html
-          label: Photography
-        - value: music.html
-          label: Music
-        - value: games.html
-          label: Games
-        - value: handicraft.html
-          label: Handicraft
-        - value: drawings.html
-          label: Drawings
+        collection: topics
+        label: '{fields.title}'
+        search: title
+      description: Optional.
     list:
       collapsible:
         collapsed: true
@@ -239,13 +141,13 @@ content:
       label: Portrait
       type: image
       options:
-        media: about
-      description: Shown on the left.
+        media: images
+      description: Shown on the left. Leave empty for a coloured banner.
     - name: background
       label: Background picture
       type: image
       options:
-        media: about
+        media: images
       description: Shown faded on the right.
   - name: story
     label: My story
@@ -280,25 +182,11 @@ content:
       fields:
       - name: page
         label: Topic page
-        type: select
+        type: reference
         options:
-          values:
-          - value: modeling
-            label: 3D Modeling
-          - value: animation
-            label: Animation
-          - value: software
-            label: Software
-          - value: photography
-            label: Photography
-          - value: music
-            label: Music
-          - value: games
-            label: Games
-          - value: handicraft
-            label: Handicraft
-          - value: drawings
-            label: Drawings
+          collection: topics
+          label: '{fields.title}'
+          search: title
       - name: text
         label: Short description
         type: string
@@ -306,11 +194,11 @@ content:
         label: Picture
         type: image
         options:
-          media: about
+          media: images
       list:
         collapsible:
           collapsed: true
-          summary: '{page}'
+          summary: '{text}'
   - name: values
     label: Values
     type: object
@@ -469,36 +357,155 @@ content:
       type: string
 - name: topics
   label: Topic pages
-  type: group
-  items:
-  - name: 3d_modeling
-    label: 3D Modeling
-    type: file
-    path: content/3d-modeling.json
+  type: collection
+  path: content/topics
+  format: json
+  filename: '{primary}.json'
+  fields:
+  - name: title
+    label: Page title
+    type: string
+    description: When you add a new page, its web address is made from this title (topic.html?page=…). Changing the title
+      later keeps the address.
+  - name: accent
+    label: Red word
+    type: string
+    description: A word from the title to show in red.
+  - name: intro
+    label: Intro text
+    type: text
+    description: Put **double stars** around words to make them bold. Press Enter for a new line.
+  - name: cta
+    label: Banner button text
+    type: string
+    description: The button scrolls to the panel on the right.
+  - name: banner
+    label: Banner picture
+    type: image
+    options:
+      media: images
+    description: Leave empty for a drawn banner with the page icon.
+  - name: icon
+    label: Page icon
+    type: select
+    options:
+      values:
+      - home
+      - box
+      - film
+      - code
+      - camera
+      - music
+      - game
+      - tool
+      - pen
+      - search
+      - sun
+      - moon
+      - user
+      - pin
+      - heart
+      - globe
+      - youtube
+      - github
+      - facebook
+      - linkedin
+      - mail
+      - arrow
+      - award
+      - chat
+      - menu
+      - x
+      - image
+      - folder
+      - terminal
+      - download
+      - grid
+      - list
+      - left
+      - right
+      - down
+      - mic
+      - sliders
+      - printer
+      - zap
+      - layers
+      - aperture
+      - feather
+      - cpu
+      - pencil
+      - monitor
+      - calendar
+      - eye
+    description: Used in the banner, on cards without a picture and for tools without a logo.
+  - name: categories
+    label: Filter buttons
+    type: string
+    description: '"All" is added automatically. Each project needs one of these as its category.'
+    list: true
+  - name: projects
+    label: Projects
+    type: object
     fields:
     - name: title
-      label: Page title
+      label: Title
       type: string
-    - name: accent
-      label: Red word
-      type: string
-      description: A word from the title to show in red.
-    - name: intro
-      label: Intro text
+    - name: desc
+      label: Short description
       type: text
-      description: Put **double stars** around words to make them bold. Press Enter for a new line.
-    - name: cta
-      label: Banner button text
+    - name: cat
+      label: Category
       type: string
-      description: The button scrolls to the panel on the right.
-    - name: banner
-      label: Banner picture
+      description: Must match one of the filter buttons exactly.
+    - name: tool
+      label: Made with
+      type: string
+      description: e.g. Blender
+    - name: date
+      label: Date
+      type: date
+      options:
+        format: yyyy-MM-dd
+    - name: views
+      label: Views
+      type: number
+      description: Optional.
+    - name: img
+      label: Picture
       type: image
       options:
-        media: 3d-modeling
-      description: Leave empty for a drawn banner with the page icon.
+        media: images
+      description: Leave empty for a coloured placeholder.
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{title}'
+  - name: about
+    label: About box (right)
+    type: object
+    fields:
+    - name: title
+      label: Heading
+      type: string
+    - name: text
+      label: Text
+      type: text
+      description: Put **double stars** around words to make them bold. Press Enter for a new line.
+  - name: tools
+    label: My tools
+    type: object
+    fields:
+    - name: name
+      label: Name
+      type: string
+    - name: img
+      label: Logo
+      type: image
+      options:
+        media: images
+      description: Program logos are in the icons folder. Leave empty to show the line icon instead.
     - name: icon
-      label: Page icon
+      label: Line icon
       type: select
       options:
         values:
@@ -549,1709 +556,108 @@ content:
         - monitor
         - calendar
         - eye
-      description: Used in the banner, on cards without a picture and for tools without a logo.
-    - name: categories
-      label: Filter buttons
-      type: string
-      list: true
-      description: '"All" is added automatically. Each project needs one of these as its category.'
-    - name: projects
-      label: Projects
-      type: object
-      fields:
-      - name: title
-        label: Title
-        type: string
-      - name: desc
-        label: Short description
-        type: text
-      - name: cat
-        label: Category
-        type: string
-        description: Must match one of the filter buttons exactly.
-      - name: tool
-        label: Made with
-        type: string
-        description: e.g. Blender
-      - name: date
-        label: Date
-        type: date
-        options:
-          format: yyyy-MM-dd
-      - name: views
-        label: Views
-        type: number
-        description: Optional.
-      - name: img
-        label: Picture
-        type: image
-        options:
-          media: 3d-modeling
-        description: Leave empty for a coloured placeholder.
-      list:
-        collapsible:
-          collapsed: true
-          summary: '{title}'
-    - name: about
-      label: About box (right)
-      type: object
-      fields:
-      - name: title
-        label: Heading
-        type: string
-      - name: text
-        label: Text
-        type: text
-        description: Put **double stars** around words to make them bold. Press Enter for a new line.
-    - name: tools
-      label: My tools
-      type: object
-      fields:
-      - name: name
-        label: Name
-        type: string
-      - name: img
-        label: Logo
-        type: image
-        options:
-          media: icons
-        description: Leave empty to show the line icon instead.
-      - name: icon
-        label: Line icon
-        type: select
-        options:
-          values:
-          - home
-          - box
-          - film
-          - code
-          - camera
-          - music
-          - game
-          - tool
-          - pen
-          - search
-          - sun
-          - moon
-          - user
-          - pin
-          - heart
-          - globe
-          - youtube
-          - github
-          - facebook
-          - linkedin
-          - mail
-          - arrow
-          - award
-          - chat
-          - menu
-          - x
-          - image
-          - folder
-          - terminal
-          - download
-          - grid
-          - list
-          - left
-          - right
-          - down
-          - mic
-          - sliders
-          - printer
-          - zap
-          - layers
-          - aperture
-          - feather
-          - cpu
-          - pencil
-          - monitor
-          - calendar
-          - eye
-      list:
-        collapsible:
-          collapsed: true
-          summary: '{name}'
-    - name: panelImg
-      label: Picture under the tools
-      type: object
-      fields:
-      - name: src
-        label: Picture
-        type: image
-        options:
-          media: 3d-modeling
-        description: Optional.
-      - name: alt
-        label: Description
-        type: string
-        description: What the picture shows (for screen readers).
-    - name: sampleNote
-      label: Small note under the cards
-      type: text
-      description: Optional – delete the text to hide it.
-    - name: perPage
-      label: Projects per page
-      type: number
-  - name: animation
-    label: Animation
-    type: file
-    path: content/animation.json
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{name}'
+  - name: panelImg
+    label: Picture under the tools
+    type: object
     fields:
-    - name: title
-      label: Page title
-      type: string
-    - name: accent
-      label: Red word
-      type: string
-      description: A word from the title to show in red.
-    - name: intro
-      label: Intro text
-      type: text
-      description: Put **double stars** around words to make them bold. Press Enter for a new line.
-    - name: cta
-      label: Banner button text
-      type: string
-      description: The button scrolls to the panel on the right.
-    - name: banner
-      label: Banner picture
+    - name: src
+      label: Picture
       type: image
       options:
-        media: animation
-      description: Leave empty for a drawn banner with the page icon.
-    - name: icon
-      label: Page icon
-      type: select
-      options:
-        values:
-        - home
-        - box
-        - film
-        - code
-        - camera
-        - music
-        - game
-        - tool
-        - pen
-        - search
-        - sun
-        - moon
-        - user
-        - pin
-        - heart
-        - globe
-        - youtube
-        - github
-        - facebook
-        - linkedin
-        - mail
-        - arrow
-        - award
-        - chat
-        - menu
-        - x
-        - image
-        - folder
-        - terminal
-        - download
-        - grid
-        - list
-        - left
-        - right
-        - down
-        - mic
-        - sliders
-        - printer
-        - zap
-        - layers
-        - aperture
-        - feather
-        - cpu
-        - pencil
-        - monitor
-        - calendar
-        - eye
-      description: Used in the banner, on cards without a picture and for tools without a logo.
-    - name: categories
-      label: Filter buttons
+        media: images
+      description: Optional.
+    - name: alt
+      label: Description
       type: string
-      list: true
-      description: '"All" is added automatically. Each project needs one of these as its category.'
-    - name: projects
-      label: Projects
-      type: object
-      fields:
-      - name: title
-        label: Title
-        type: string
-      - name: desc
-        label: Short description
-        type: text
-      - name: cat
-        label: Category
-        type: string
-        description: Must match one of the filter buttons exactly.
-      - name: tool
-        label: Made with
-        type: string
-        description: e.g. Blender
-      - name: date
-        label: Date
-        type: date
-        options:
-          format: yyyy-MM-dd
-      - name: views
-        label: Views
-        type: number
-        description: Optional.
-      - name: img
-        label: Picture
-        type: image
-        options:
-          media: animation
-        description: Leave empty for a coloured placeholder.
-      list:
-        collapsible:
-          collapsed: true
-          summary: '{title}'
-    - name: about
-      label: About box (right)
-      type: object
-      fields:
-      - name: title
-        label: Heading
-        type: string
-      - name: text
-        label: Text
-        type: text
-        description: Put **double stars** around words to make them bold. Press Enter for a new line.
-    - name: tools
-      label: My tools
-      type: object
-      fields:
-      - name: name
-        label: Name
-        type: string
-      - name: img
-        label: Logo
-        type: image
-        options:
-          media: icons
-        description: Leave empty to show the line icon instead.
-      - name: icon
-        label: Line icon
-        type: select
-        options:
-          values:
-          - home
-          - box
-          - film
-          - code
-          - camera
-          - music
-          - game
-          - tool
-          - pen
-          - search
-          - sun
-          - moon
-          - user
-          - pin
-          - heart
-          - globe
-          - youtube
-          - github
-          - facebook
-          - linkedin
-          - mail
-          - arrow
-          - award
-          - chat
-          - menu
-          - x
-          - image
-          - folder
-          - terminal
-          - download
-          - grid
-          - list
-          - left
-          - right
-          - down
-          - mic
-          - sliders
-          - printer
-          - zap
-          - layers
-          - aperture
-          - feather
-          - cpu
-          - pencil
-          - monitor
-          - calendar
-          - eye
-      list:
-        collapsible:
-          collapsed: true
-          summary: '{name}'
-    - name: panelImg
-      label: Picture under the tools
-      type: object
-      fields:
-      - name: src
-        label: Picture
-        type: image
-        options:
-          media: animation
-        description: Optional.
-      - name: alt
-        label: Description
-        type: string
-        description: What the picture shows (for screen readers).
-    - name: sampleNote
-      label: Small note under the cards
-      type: text
-      description: Optional – delete the text to hide it.
-    - name: perPage
-      label: Projects per page
-      type: number
-  - name: software
-    label: Software
-    type: file
-    path: content/software.json
-    fields:
-    - name: title
-      label: Page title
-      type: string
-    - name: accent
-      label: Red word
-      type: string
-      description: A word from the title to show in red.
-    - name: intro
-      label: Intro text
-      type: text
-      description: Put **double stars** around words to make them bold. Press Enter for a new line.
-    - name: cta
-      label: Banner button text
-      type: string
-      description: The button scrolls to the panel on the right.
-    - name: banner
-      label: Banner picture
-      type: image
-      options:
-        media: software
-      description: Leave empty for a drawn banner with the page icon.
-    - name: icon
-      label: Page icon
-      type: select
-      options:
-        values:
-        - home
-        - box
-        - film
-        - code
-        - camera
-        - music
-        - game
-        - tool
-        - pen
-        - search
-        - sun
-        - moon
-        - user
-        - pin
-        - heart
-        - globe
-        - youtube
-        - github
-        - facebook
-        - linkedin
-        - mail
-        - arrow
-        - award
-        - chat
-        - menu
-        - x
-        - image
-        - folder
-        - terminal
-        - download
-        - grid
-        - list
-        - left
-        - right
-        - down
-        - mic
-        - sliders
-        - printer
-        - zap
-        - layers
-        - aperture
-        - feather
-        - cpu
-        - pencil
-        - monitor
-        - calendar
-        - eye
-      description: Used in the banner, on cards without a picture and for tools without a logo.
-    - name: categories
-      label: Filter buttons
-      type: string
-      list: true
-      description: '"All" is added automatically. Each project needs one of these as its category.'
-    - name: projects
-      label: Projects
-      type: object
-      fields:
-      - name: title
-        label: Title
-        type: string
-      - name: desc
-        label: Short description
-        type: text
-      - name: cat
-        label: Category
-        type: string
-        description: Must match one of the filter buttons exactly.
-      - name: tool
-        label: Made with
-        type: string
-        description: e.g. Blender
-      - name: date
-        label: Date
-        type: date
-        options:
-          format: yyyy-MM-dd
-      - name: views
-        label: Views
-        type: number
-        description: Optional.
-      - name: img
-        label: Picture
-        type: image
-        options:
-          media: software
-        description: Leave empty for a coloured placeholder.
-      list:
-        collapsible:
-          collapsed: true
-          summary: '{title}'
-    - name: about
-      label: About box (right)
-      type: object
-      fields:
-      - name: title
-        label: Heading
-        type: string
-      - name: text
-        label: Text
-        type: text
-        description: Put **double stars** around words to make them bold. Press Enter for a new line.
-    - name: tools
-      label: My tools
-      type: object
-      fields:
-      - name: name
-        label: Name
-        type: string
-      - name: img
-        label: Logo
-        type: image
-        options:
-          media: icons
-        description: Leave empty to show the line icon instead.
-      - name: icon
-        label: Line icon
-        type: select
-        options:
-          values:
-          - home
-          - box
-          - film
-          - code
-          - camera
-          - music
-          - game
-          - tool
-          - pen
-          - search
-          - sun
-          - moon
-          - user
-          - pin
-          - heart
-          - globe
-          - youtube
-          - github
-          - facebook
-          - linkedin
-          - mail
-          - arrow
-          - award
-          - chat
-          - menu
-          - x
-          - image
-          - folder
-          - terminal
-          - download
-          - grid
-          - list
-          - left
-          - right
-          - down
-          - mic
-          - sliders
-          - printer
-          - zap
-          - layers
-          - aperture
-          - feather
-          - cpu
-          - pencil
-          - monitor
-          - calendar
-          - eye
-      list:
-        collapsible:
-          collapsed: true
-          summary: '{name}'
-    - name: panelImg
-      label: Picture under the tools
-      type: object
-      fields:
-      - name: src
-        label: Picture
-        type: image
-        options:
-          media: software
-        description: Optional.
-      - name: alt
-        label: Description
-        type: string
-        description: What the picture shows (for screen readers).
-    - name: sampleNote
-      label: Small note under the cards
-      type: text
-      description: Optional – delete the text to hide it.
-    - name: perPage
-      label: Projects per page
-      type: number
-  - name: photography
-    label: Photography
-    type: file
-    path: content/photography.json
-    fields:
-    - name: title
-      label: Page title
-      type: string
-    - name: accent
-      label: Red word
-      type: string
-      description: A word from the title to show in red.
-    - name: intro
-      label: Intro text
-      type: text
-      description: Put **double stars** around words to make them bold. Press Enter for a new line.
-    - name: cta
-      label: Banner button text
-      type: string
-      description: The button scrolls to the panel on the right.
-    - name: banner
-      label: Banner picture
-      type: image
-      options:
-        media: photography
-      description: Leave empty for a drawn banner with the page icon.
-    - name: icon
-      label: Page icon
-      type: select
-      options:
-        values:
-        - home
-        - box
-        - film
-        - code
-        - camera
-        - music
-        - game
-        - tool
-        - pen
-        - search
-        - sun
-        - moon
-        - user
-        - pin
-        - heart
-        - globe
-        - youtube
-        - github
-        - facebook
-        - linkedin
-        - mail
-        - arrow
-        - award
-        - chat
-        - menu
-        - x
-        - image
-        - folder
-        - terminal
-        - download
-        - grid
-        - list
-        - left
-        - right
-        - down
-        - mic
-        - sliders
-        - printer
-        - zap
-        - layers
-        - aperture
-        - feather
-        - cpu
-        - pencil
-        - monitor
-        - calendar
-        - eye
-      description: Used in the banner, on cards without a picture and for tools without a logo.
-    - name: categories
-      label: Filter buttons
-      type: string
-      list: true
-      description: '"All" is added automatically. Each project needs one of these as its category.'
-    - name: projects
-      label: Projects
-      type: object
-      fields:
-      - name: title
-        label: Title
-        type: string
-      - name: desc
-        label: Short description
-        type: text
-      - name: cat
-        label: Category
-        type: string
-        description: Must match one of the filter buttons exactly.
-      - name: tool
-        label: Made with
-        type: string
-        description: e.g. Blender
-      - name: date
-        label: Date
-        type: date
-        options:
-          format: yyyy-MM-dd
-      - name: views
-        label: Views
-        type: number
-        description: Optional.
-      - name: img
-        label: Picture
-        type: image
-        options:
-          media: photography
-        description: Leave empty for a coloured placeholder.
-      list:
-        collapsible:
-          collapsed: true
-          summary: '{title}'
-    - name: about
-      label: About box (right)
-      type: object
-      fields:
-      - name: title
-        label: Heading
-        type: string
-      - name: text
-        label: Text
-        type: text
-        description: Put **double stars** around words to make them bold. Press Enter for a new line.
-    - name: tools
-      label: My tools
-      type: object
-      fields:
-      - name: name
-        label: Name
-        type: string
-      - name: img
-        label: Logo
-        type: image
-        options:
-          media: icons
-        description: Leave empty to show the line icon instead.
-      - name: icon
-        label: Line icon
-        type: select
-        options:
-          values:
-          - home
-          - box
-          - film
-          - code
-          - camera
-          - music
-          - game
-          - tool
-          - pen
-          - search
-          - sun
-          - moon
-          - user
-          - pin
-          - heart
-          - globe
-          - youtube
-          - github
-          - facebook
-          - linkedin
-          - mail
-          - arrow
-          - award
-          - chat
-          - menu
-          - x
-          - image
-          - folder
-          - terminal
-          - download
-          - grid
-          - list
-          - left
-          - right
-          - down
-          - mic
-          - sliders
-          - printer
-          - zap
-          - layers
-          - aperture
-          - feather
-          - cpu
-          - pencil
-          - monitor
-          - calendar
-          - eye
-      list:
-        collapsible:
-          collapsed: true
-          summary: '{name}'
-    - name: panelImg
-      label: Picture under the tools
-      type: object
-      fields:
-      - name: src
-        label: Picture
-        type: image
-        options:
-          media: photography
-        description: Optional.
-      - name: alt
-        label: Description
-        type: string
-        description: What the picture shows (for screen readers).
-    - name: sampleNote
-      label: Small note under the cards
-      type: text
-      description: Optional – delete the text to hide it.
-    - name: perPage
-      label: Projects per page
-      type: number
-  - name: music
-    label: Music
-    type: file
-    path: content/music.json
-    fields:
-    - name: title
-      label: Page title
-      type: string
-    - name: accent
-      label: Red word
-      type: string
-      description: A word from the title to show in red.
-    - name: intro
-      label: Intro text
-      type: text
-      description: Put **double stars** around words to make them bold. Press Enter for a new line.
-    - name: cta
-      label: Banner button text
-      type: string
-      description: The button scrolls to the panel on the right.
-    - name: banner
-      label: Banner picture
-      type: image
-      options:
-        media: music
-      description: Leave empty for a drawn banner with the page icon.
-    - name: icon
-      label: Page icon
-      type: select
-      options:
-        values:
-        - home
-        - box
-        - film
-        - code
-        - camera
-        - music
-        - game
-        - tool
-        - pen
-        - search
-        - sun
-        - moon
-        - user
-        - pin
-        - heart
-        - globe
-        - youtube
-        - github
-        - facebook
-        - linkedin
-        - mail
-        - arrow
-        - award
-        - chat
-        - menu
-        - x
-        - image
-        - folder
-        - terminal
-        - download
-        - grid
-        - list
-        - left
-        - right
-        - down
-        - mic
-        - sliders
-        - printer
-        - zap
-        - layers
-        - aperture
-        - feather
-        - cpu
-        - pencil
-        - monitor
-        - calendar
-        - eye
-      description: Used in the banner, on cards without a picture and for tools without a logo.
-    - name: categories
-      label: Filter buttons
-      type: string
-      list: true
-      description: '"All" is added automatically. Each project needs one of these as its category.'
-    - name: projects
-      label: Projects
-      type: object
-      fields:
-      - name: title
-        label: Title
-        type: string
-      - name: desc
-        label: Short description
-        type: text
-      - name: cat
-        label: Category
-        type: string
-        description: Must match one of the filter buttons exactly.
-      - name: tool
-        label: Made with
-        type: string
-        description: e.g. Blender
-      - name: date
-        label: Date
-        type: date
-        options:
-          format: yyyy-MM-dd
-      - name: views
-        label: Views
-        type: number
-        description: Optional.
-      - name: img
-        label: Picture
-        type: image
-        options:
-          media: music
-        description: Leave empty for a coloured placeholder.
-      list:
-        collapsible:
-          collapsed: true
-          summary: '{title}'
-    - name: about
-      label: About box (right)
-      type: object
-      fields:
-      - name: title
-        label: Heading
-        type: string
-      - name: text
-        label: Text
-        type: text
-        description: Put **double stars** around words to make them bold. Press Enter for a new line.
-    - name: tools
-      label: My tools
-      type: object
-      fields:
-      - name: name
-        label: Name
-        type: string
-      - name: img
-        label: Logo
-        type: image
-        options:
-          media: icons
-        description: Leave empty to show the line icon instead.
-      - name: icon
-        label: Line icon
-        type: select
-        options:
-          values:
-          - home
-          - box
-          - film
-          - code
-          - camera
-          - music
-          - game
-          - tool
-          - pen
-          - search
-          - sun
-          - moon
-          - user
-          - pin
-          - heart
-          - globe
-          - youtube
-          - github
-          - facebook
-          - linkedin
-          - mail
-          - arrow
-          - award
-          - chat
-          - menu
-          - x
-          - image
-          - folder
-          - terminal
-          - download
-          - grid
-          - list
-          - left
-          - right
-          - down
-          - mic
-          - sliders
-          - printer
-          - zap
-          - layers
-          - aperture
-          - feather
-          - cpu
-          - pencil
-          - monitor
-          - calendar
-          - eye
-      list:
-        collapsible:
-          collapsed: true
-          summary: '{name}'
-    - name: panelImg
-      label: Picture under the tools
-      type: object
-      fields:
-      - name: src
-        label: Picture
-        type: image
-        options:
-          media: music
-        description: Optional.
-      - name: alt
-        label: Description
-        type: string
-        description: What the picture shows (for screen readers).
-    - name: sampleNote
-      label: Small note under the cards
-      type: text
-      description: Optional – delete the text to hide it.
-    - name: perPage
-      label: Projects per page
-      type: number
-  - name: games
-    label: Games
-    type: file
-    path: content/games.json
-    fields:
-    - name: title
-      label: Page title
-      type: string
-    - name: accent
-      label: Red word
-      type: string
-      description: A word from the title to show in red.
-    - name: intro
-      label: Intro text
-      type: text
-      description: Put **double stars** around words to make them bold. Press Enter for a new line.
-    - name: cta
-      label: Banner button text
-      type: string
-      description: The button scrolls to the panel on the right.
-    - name: banner
-      label: Banner picture
-      type: image
-      options:
-        media: games
-      description: Leave empty for a drawn banner with the page icon.
-    - name: icon
-      label: Page icon
-      type: select
-      options:
-        values:
-        - home
-        - box
-        - film
-        - code
-        - camera
-        - music
-        - game
-        - tool
-        - pen
-        - search
-        - sun
-        - moon
-        - user
-        - pin
-        - heart
-        - globe
-        - youtube
-        - github
-        - facebook
-        - linkedin
-        - mail
-        - arrow
-        - award
-        - chat
-        - menu
-        - x
-        - image
-        - folder
-        - terminal
-        - download
-        - grid
-        - list
-        - left
-        - right
-        - down
-        - mic
-        - sliders
-        - printer
-        - zap
-        - layers
-        - aperture
-        - feather
-        - cpu
-        - pencil
-        - monitor
-        - calendar
-        - eye
-      description: Used in the banner, on cards without a picture and for tools without a logo.
-    - name: categories
-      label: Filter buttons
-      type: string
-      list: true
-      description: '"All" is added automatically. Each project needs one of these as its category.'
-    - name: projects
-      label: Projects
-      type: object
-      fields:
-      - name: title
-        label: Title
-        type: string
-      - name: desc
-        label: Short description
-        type: text
-      - name: cat
-        label: Category
-        type: string
-        description: Must match one of the filter buttons exactly.
-      - name: tool
-        label: Made with
-        type: string
-        description: e.g. Blender
-      - name: date
-        label: Date
-        type: date
-        options:
-          format: yyyy-MM-dd
-      - name: views
-        label: Views
-        type: number
-        description: Optional.
-      - name: img
-        label: Picture
-        type: image
-        options:
-          media: games
-        description: Leave empty for a coloured placeholder.
-      list:
-        collapsible:
-          collapsed: true
-          summary: '{title}'
-    - name: about
-      label: About box (right)
-      type: object
-      fields:
-      - name: title
-        label: Heading
-        type: string
-      - name: text
-        label: Text
-        type: text
-        description: Put **double stars** around words to make them bold. Press Enter for a new line.
-    - name: tools
-      label: My tools
-      type: object
-      fields:
-      - name: name
-        label: Name
-        type: string
-      - name: img
-        label: Logo
-        type: image
-        options:
-          media: icons
-        description: Leave empty to show the line icon instead.
-      - name: icon
-        label: Line icon
-        type: select
-        options:
-          values:
-          - home
-          - box
-          - film
-          - code
-          - camera
-          - music
-          - game
-          - tool
-          - pen
-          - search
-          - sun
-          - moon
-          - user
-          - pin
-          - heart
-          - globe
-          - youtube
-          - github
-          - facebook
-          - linkedin
-          - mail
-          - arrow
-          - award
-          - chat
-          - menu
-          - x
-          - image
-          - folder
-          - terminal
-          - download
-          - grid
-          - list
-          - left
-          - right
-          - down
-          - mic
-          - sliders
-          - printer
-          - zap
-          - layers
-          - aperture
-          - feather
-          - cpu
-          - pencil
-          - monitor
-          - calendar
-          - eye
-      list:
-        collapsible:
-          collapsed: true
-          summary: '{name}'
-    - name: panelImg
-      label: Picture under the tools
-      type: object
-      fields:
-      - name: src
-        label: Picture
-        type: image
-        options:
-          media: games
-        description: Optional.
-      - name: alt
-        label: Description
-        type: string
-        description: What the picture shows (for screen readers).
-    - name: sampleNote
-      label: Small note under the cards
-      type: text
-      description: Optional – delete the text to hide it.
-    - name: perPage
-      label: Projects per page
-      type: number
-  - name: handicraft
-    label: Handicraft
-    type: file
-    path: content/handicraft.json
-    fields:
-    - name: title
-      label: Page title
-      type: string
-    - name: accent
-      label: Red word
-      type: string
-      description: A word from the title to show in red.
-    - name: intro
-      label: Intro text
-      type: text
-      description: Put **double stars** around words to make them bold. Press Enter for a new line.
-    - name: cta
-      label: Banner button text
-      type: string
-      description: The button scrolls to the panel on the right.
-    - name: banner
-      label: Banner picture
-      type: image
-      options:
-        media: handicraft
-      description: Leave empty for a drawn banner with the page icon.
-    - name: icon
-      label: Page icon
-      type: select
-      options:
-        values:
-        - home
-        - box
-        - film
-        - code
-        - camera
-        - music
-        - game
-        - tool
-        - pen
-        - search
-        - sun
-        - moon
-        - user
-        - pin
-        - heart
-        - globe
-        - youtube
-        - github
-        - facebook
-        - linkedin
-        - mail
-        - arrow
-        - award
-        - chat
-        - menu
-        - x
-        - image
-        - folder
-        - terminal
-        - download
-        - grid
-        - list
-        - left
-        - right
-        - down
-        - mic
-        - sliders
-        - printer
-        - zap
-        - layers
-        - aperture
-        - feather
-        - cpu
-        - pencil
-        - monitor
-        - calendar
-        - eye
-      description: Used in the banner, on cards without a picture and for tools without a logo.
-    - name: categories
-      label: Filter buttons
-      type: string
-      list: true
-      description: '"All" is added automatically. Each project needs one of these as its category.'
-    - name: projects
-      label: Projects
-      type: object
-      fields:
-      - name: title
-        label: Title
-        type: string
-      - name: desc
-        label: Short description
-        type: text
-      - name: cat
-        label: Category
-        type: string
-        description: Must match one of the filter buttons exactly.
-      - name: tool
-        label: Made with
-        type: string
-        description: e.g. Blender
-      - name: date
-        label: Date
-        type: date
-        options:
-          format: yyyy-MM-dd
-      - name: views
-        label: Views
-        type: number
-        description: Optional.
-      - name: img
-        label: Picture
-        type: image
-        options:
-          media: handicraft
-        description: Leave empty for a coloured placeholder.
-      list:
-        collapsible:
-          collapsed: true
-          summary: '{title}'
-    - name: about
-      label: About box (right)
-      type: object
-      fields:
-      - name: title
-        label: Heading
-        type: string
-      - name: text
-        label: Text
-        type: text
-        description: Put **double stars** around words to make them bold. Press Enter for a new line.
-    - name: tools
-      label: My tools
-      type: object
-      fields:
-      - name: name
-        label: Name
-        type: string
-      - name: img
-        label: Logo
-        type: image
-        options:
-          media: icons
-        description: Leave empty to show the line icon instead.
-      - name: icon
-        label: Line icon
-        type: select
-        options:
-          values:
-          - home
-          - box
-          - film
-          - code
-          - camera
-          - music
-          - game
-          - tool
-          - pen
-          - search
-          - sun
-          - moon
-          - user
-          - pin
-          - heart
-          - globe
-          - youtube
-          - github
-          - facebook
-          - linkedin
-          - mail
-          - arrow
-          - award
-          - chat
-          - menu
-          - x
-          - image
-          - folder
-          - terminal
-          - download
-          - grid
-          - list
-          - left
-          - right
-          - down
-          - mic
-          - sliders
-          - printer
-          - zap
-          - layers
-          - aperture
-          - feather
-          - cpu
-          - pencil
-          - monitor
-          - calendar
-          - eye
-      list:
-        collapsible:
-          collapsed: true
-          summary: '{name}'
-    - name: panelImg
-      label: Picture under the tools
-      type: object
-      fields:
-      - name: src
-        label: Picture
-        type: image
-        options:
-          media: handicraft
-        description: Optional.
-      - name: alt
-        label: Description
-        type: string
-        description: What the picture shows (for screen readers).
-    - name: sampleNote
-      label: Small note under the cards
-      type: text
-      description: Optional – delete the text to hide it.
-    - name: perPage
-      label: Projects per page
-      type: number
-  - name: drawings
-    label: Drawings
-    type: file
-    path: content/drawings.json
-    fields:
-    - name: title
-      label: Page title
-      type: string
-    - name: accent
-      label: Red word
-      type: string
-      description: A word from the title to show in red.
-    - name: intro
-      label: Intro text
-      type: text
-      description: Put **double stars** around words to make them bold. Press Enter for a new line.
-    - name: cta
-      label: Banner button text
-      type: string
-      description: The button scrolls to the panel on the right.
-    - name: banner
-      label: Banner picture
-      type: image
-      options:
-        media: drawings
-      description: Leave empty for a drawn banner with the page icon.
-    - name: icon
-      label: Page icon
-      type: select
-      options:
-        values:
-        - home
-        - box
-        - film
-        - code
-        - camera
-        - music
-        - game
-        - tool
-        - pen
-        - search
-        - sun
-        - moon
-        - user
-        - pin
-        - heart
-        - globe
-        - youtube
-        - github
-        - facebook
-        - linkedin
-        - mail
-        - arrow
-        - award
-        - chat
-        - menu
-        - x
-        - image
-        - folder
-        - terminal
-        - download
-        - grid
-        - list
-        - left
-        - right
-        - down
-        - mic
-        - sliders
-        - printer
-        - zap
-        - layers
-        - aperture
-        - feather
-        - cpu
-        - pencil
-        - monitor
-        - calendar
-        - eye
-      description: Used in the banner, on cards without a picture and for tools without a logo.
-    - name: categories
-      label: Filter buttons
-      type: string
-      list: true
-      description: '"All" is added automatically. Each project needs one of these as its category.'
-    - name: projects
-      label: Projects
-      type: object
-      fields:
-      - name: title
-        label: Title
-        type: string
-      - name: desc
-        label: Short description
-        type: text
-      - name: cat
-        label: Category
-        type: string
-        description: Must match one of the filter buttons exactly.
-      - name: tool
-        label: Made with
-        type: string
-        description: e.g. Blender
-      - name: date
-        label: Date
-        type: date
-        options:
-          format: yyyy-MM-dd
-      - name: views
-        label: Views
-        type: number
-        description: Optional.
-      - name: img
-        label: Picture
-        type: image
-        options:
-          media: drawings
-        description: Leave empty for a coloured placeholder.
-      list:
-        collapsible:
-          collapsed: true
-          summary: '{title}'
-    - name: about
-      label: About box (right)
-      type: object
-      fields:
-      - name: title
-        label: Heading
-        type: string
-      - name: text
-        label: Text
-        type: text
-        description: Put **double stars** around words to make them bold. Press Enter for a new line.
-    - name: tools
-      label: My tools
-      type: object
-      fields:
-      - name: name
-        label: Name
-        type: string
-      - name: img
-        label: Logo
-        type: image
-        options:
-          media: icons
-        description: Leave empty to show the line icon instead.
-      - name: icon
-        label: Line icon
-        type: select
-        options:
-          values:
-          - home
-          - box
-          - film
-          - code
-          - camera
-          - music
-          - game
-          - tool
-          - pen
-          - search
-          - sun
-          - moon
-          - user
-          - pin
-          - heart
-          - globe
-          - youtube
-          - github
-          - facebook
-          - linkedin
-          - mail
-          - arrow
-          - award
-          - chat
-          - menu
-          - x
-          - image
-          - folder
-          - terminal
-          - download
-          - grid
-          - list
-          - left
-          - right
-          - down
-          - mic
-          - sliders
-          - printer
-          - zap
-          - layers
-          - aperture
-          - feather
-          - cpu
-          - pencil
-          - monitor
-          - calendar
-          - eye
-      list:
-        collapsible:
-          collapsed: true
-          summary: '{name}'
-    - name: panelImg
-      label: Picture under the tools
-      type: object
-      fields:
-      - name: src
-        label: Picture
-        type: image
-        options:
-          media: drawings
-        description: Optional.
-      - name: alt
-        label: Description
-        type: string
-        description: What the picture shows (for screen readers).
-    - name: sampleNote
-      label: Small note under the cards
-      type: text
-      description: Optional – delete the text to hide it.
-    - name: perPage
-      label: Projects per page
-      type: number
+      description: What the picture shows (for screen readers).
+  - name: sampleNote
+    label: Small note under the cards
+    type: text
+    description: Optional – delete the text to hide it.
+  - name: perPage
+    label: Projects per page
+    type: number
 - name: site
   label: Site settings
   type: file
   path: content/site.json
   fields:
+  - name: menu
+    label: Menu
+    type: object
+    fields:
+    - name: page
+      label: Page
+      type: reference
+      options:
+        collection: topics
+        label: '{fields.title}'
+        search: title
+    - name: label
+      label: Name in the menu
+      type: string
+    - name: icon
+      label: Icon
+      type: select
+      options:
+        values:
+        - home
+        - box
+        - film
+        - code
+        - camera
+        - music
+        - game
+        - tool
+        - pen
+        - search
+        - sun
+        - moon
+        - user
+        - pin
+        - heart
+        - globe
+        - youtube
+        - github
+        - facebook
+        - linkedin
+        - mail
+        - arrow
+        - award
+        - chat
+        - menu
+        - x
+        - image
+        - folder
+        - terminal
+        - download
+        - grid
+        - list
+        - left
+        - right
+        - down
+        - mic
+        - sliders
+        - printer
+        - zap
+        - layers
+        - aperture
+        - feather
+        - cpu
+        - pencil
+        - monitor
+        - calendar
+        - eye
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{label}'
+    description: Home is always first. Drag to reorder. A topic page that is not in this list still exists, but can only be
+      reached through its link.
   - name: social
     label: Social links
     type: object

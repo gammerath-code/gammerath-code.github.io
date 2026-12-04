@@ -6,21 +6,23 @@ Plain HTML, CSS and JavaScript, no build step. Hosted with GitHub Pages at https
 
 ## Editing content
 
-All texts, projects and pictures are edited with **Pages CMS**:
+Everything is edited with **Pages CMS**: go to https://app.pagescms.org, sign in with GitHub and pick this repository.
 
-1. Go to https://app.pagescms.org and sign in with GitHub.
-2. Pick this repository.
-3. Choose a page in the menu, change it and click **Save**. The live site updates a minute or two later.
+- **Home page / About page** – texts, tiles, news, pictures
+- **Topic pages** – a list of pages. **Add** creates a new page, deleting an entry removes the page.
+  A page in `content/topics/NAME.json` is shown at `topic.html?page=NAME`.
+- **Site settings** – the menu (which pages, order, names, icons), social links, copyright line.
+  A new topic page appears in the menu once you add it here.
 
-The forms are defined in `.pages.yml`.
+Saving updates the live site within a minute or two. The forms are defined in `.pages.yml`.
 
 ## Where things are
 
-- `content/` – the content of every page, one file per page (`home.json`, `about.json`, `3d-modeling.json` …) plus `site.json` for social links and the copyright line
-- `images/icons/` – site logo and program logos
-- `images/<page>/` – banner and pictures for each page
-- `index.html`, `about.html` and one `.html` file per topic page – page structure only
-- `css/` – styles (`site.css` shared, `category.css` for the topic pages and banners)
+- `content/` – `home.json`, `about.json`, `site.json`, and `topics/` with one file per topic page
+- `images/` – all pictures; `images/icons/` – site logo and program logos
+- `index.html`, `about.html`, `topic.html` – page layouts (`topic.html` shows every topic page)
+- `3d-modeling.html`, `photography.html` … – old addresses that forward to `topic.html?page=…`
+- `css/` – styles (`site.css` shared, `category.css` for topic pages and banners)
 - `js/` – scripts (`site.js` header, footer, menu, icons, content loading; `category.js` topic page template)
 
 In text fields, `**double stars**` make words bold and new lines are kept.

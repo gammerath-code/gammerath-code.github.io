@@ -5,36 +5,36 @@
     "underline": "universe!",
     "text": "I'm **Per Gammerath** – a creative soul, graphic designer, 3D artist and DIY enthusiast. Here you'll find a mix of projects, ideas and inspiration.",
     "button": "Learn more about me",
-    "image": "/images/home/916372078-10165296914402829-4870204836564051057-n.jpg"
+    "image": "/images/916372078-10165296914402829-4870204836564051057-n.jpg"
   },
   "tiles": [
     {
-      "page": "modeling",
+      "page": "content/topics/3d-modeling.json",
       "title": "3D Modeling & Printing",
       "image": ""
     },
     {
-      "page": "drawings",
+      "page": "content/topics/drawings.json",
       "title": "Drawings",
       "image": ""
     },
     {
-      "page": "photography",
+      "page": "content/topics/photography.json",
       "title": "Photography & Graphics",
       "image": ""
     },
     {
-      "page": "music",
+      "page": "content/topics/music.json",
       "title": "Music",
       "image": ""
     },
     {
-      "page": "handicraft",
+      "page": "content/topics/handicraft.json",
       "title": "Handicraft",
       "image": ""
     },
     {
-      "page": "software",
+      "page": "content/topics/software.json",
       "title": "Software & App Development",
       "image": ""
     }
@@ -45,13 +45,13 @@
       "title": "New 3D project – Medieval House",
       "date": "2026-11-29",
       "image": "",
-      "link": "3d-modeling.html"
+      "link": "content/topics/3d-modeling.json"
     },
     {
       "title": "FileRaptor 1.0 – Ready for testing",
       "date": "2026-11-20",
       "image": "",
-      "link": "software.html"
+      "link": "content/topics/software.json"
     }
   ]
 }

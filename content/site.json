@@ -1,4 +1,46 @@
 {
+  "menu": [
+    {
+      "page": "content/topics/3d-modeling.json",
+      "label": "3D Modeling",
+      "icon": "box"
+    },
+    {
+      "page": "content/topics/animation.json",
+      "label": "Animation",
+      "icon": "film"
+    },
+    {
+      "page": "content/topics/software.json",
+      "label": "Software",
+      "icon": "code"
+    },
+    {
+      "page": "content/topics/photography.json",
+      "label": "Photography",
+      "icon": "camera"
+    },
+    {
+      "page": "content/topics/music.json",
+      "label": "Music",
+      "icon": "music"
+    },
+    {
+      "page": "content/topics/games.json",
+      "label": "Games",
+      "icon": "game"
+    },
+    {
+      "page": "content/topics/handicraft.json",
+      "label": "Handicraft",
+      "icon": "tool"
+    },
+    {
+      "page": "content/topics/drawings.json",
+      "label": "Drawings",
+      "icon": "pen"
+    }
+  ],
   "social": [
     {
       "label": "YouTube",

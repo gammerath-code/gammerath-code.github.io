@@ -17,42 +17,42 @@
     "title": "What I do",
     "items": [
       {
-        "page": "modeling",
+        "page": "content/topics/3d-modeling.json",
         "text": "Models, renders and 3D printing",
         "image": ""
       },
       {
-        "page": "animation",
+        "page": "content/topics/animation.json",
         "text": "Bringing my models to life",
         "image": ""
       },
       {
-        "page": "software",
+        "page": "content/topics/software.json",
         "text": "Apps and tools I have built",
         "image": ""
       },
       {
-        "page": "photography",
+        "page": "content/topics/photography.json",
         "text": "Photos and graphic design",
         "image": ""
       },
       {
-        "page": "music",
+        "page": "content/topics/music.json",
         "text": "Tracks, sounds and records",
         "image": ""
       },
       {
-        "page": "games",
+        "page": "content/topics/games.json",
         "text": "Prototypes and favourite games",
         "image": ""
       },
       {
-        "page": "handicraft",
+        "page": "content/topics/handicraft.json",
         "text": "Woodwork and DIY builds",
         "image": ""
       },
       {
-        "page": "drawings",
+        "page": "content/topics/drawings.json",
         "text": "Pencil, ink and digital sketches",
         "image": ""
       }
