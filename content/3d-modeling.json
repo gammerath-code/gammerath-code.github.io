@@ -3,7 +3,7 @@
   "accent": "3D",
   "intro": "A selection of my 3D graphics, models and renders.\nCreated with Cinema 4D, Blender, SketchUp and more.",
   "cta": "About my 3D work",
-  "banner": "/images/3d-modeling/banner.jpg",
+  "banner": "/images/3d-modeling/497014493-10162724271212829-2572150234663548108-n.jpg",
   "icon": "box",
   "categories": [
     "Architecture",
@@ -94,23 +94,23 @@
   "tools": [
     {
       "name": "Cinema 4D",
-      "icon": "box",
-      "img": "/images/icons/cinema4d.jpg"
+      "img": "/images/icons/cinema4d.jpg",
+      "icon": "box"
     },
     {
       "name": "Blender",
-      "icon": "layers",
-      "img": "/images/icons/blender.jpg"
+      "img": "/images/icons/blender.jpg",
+      "icon": "layers"
     },
     {
       "name": "SketchUp",
-      "icon": "home",
-      "img": "/images/icons/sketchup.jpg"
+      "img": "/images/icons/sketchup.jpg",
+      "icon": "home"
     },
     {
       "name": "FreeCAD",
-      "icon": "cpu",
-      "img": "/images/icons/freecad.jpg"
+      "img": "/images/icons/freecad.jpg",
+      "icon": "cpu"
     }
   ],
   "panelImg": {
