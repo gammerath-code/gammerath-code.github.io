@@ -15,76 +15,28 @@
   ],
   "projects": [
     {
-      "title": "Modern House",
-      "desc": "A modern villa with large windows and a minimalist design.",
-      "cat": "Architecture",
+      "title": "Spark plug",
+      "desc": "Modeling practice",
+      "cat": "Objects",
       "tool": "C4D",
-      "date": "2026-10-10",
-      "views": 1200,
-      "img": ""
+      "date": "",
+      "img": "/images/3d-modeling/796940818-10164886671802829-8117810168135355035-n.jpg"
     },
     {
       "title": "Robot Buddy",
       "desc": "A friendly little robot with steampunk details.",
-      "cat": "Characters",
-      "tool": "C4D",
-      "date": "2026-09-28",
-      "views": 850,
-      "img": ""
-    },
-    {
-      "title": "Viking Longship",
-      "desc": "A detailed 3D model of a Viking ship.",
-      "cat": "Objects",
-      "tool": "Blender",
-      "date": "2026-09-15",
-      "views": 1100,
-      "img": ""
-    },
-    {
-      "title": "Classical Bust",
-      "desc": "A detailed sculpture in marble style.",
-      "cat": "Characters",
-      "tool": "C4D",
-      "date": "2026-08-30",
-      "views": 930,
-      "img": ""
-    },
-    {
-      "title": "Living Room",
-      "desc": "A cozy living room interior with warm atmosphere.",
-      "cat": "Scenes",
-      "tool": "Blender",
-      "date": "2026-08-12",
-      "views": 1400,
-      "img": ""
-    },
-    {
-      "title": "VW Bus",
-      "desc": "A classic Volkswagen bus in beautiful surroundings.",
-      "cat": "Product Design",
-      "tool": "C4D",
-      "date": "2026-07-25",
-      "views": 1700,
-      "img": ""
-    },
-    {
-      "title": "Fantasy Castle",
-      "desc": "A magical castle in fantasy style.",
-      "cat": "Scenes",
-      "tool": "Blender",
-      "date": "2026-07-10",
-      "views": 1300,
-      "img": ""
-    },
-    {
-      "title": "Lifebuoy",
-      "desc": "A realistic lifebuoy with rope.",
       "cat": "Objects",
       "tool": "C4D",
-      "date": "2026-06-18",
-      "views": 740,
-      "img": ""
+      "date": "",
+      "img": "/images/3d-modeling/829147890-10164989629542829-1745085719004620511-n.jpg"
+    },
+    {
+      "title": "Vintage phone",
+      "desc": "Old danish phone",
+      "cat": "Objects",
+      "tool": "C4D",
+      "date": "",
+      "img": "/images/3d-modeling/512698587-10162911435487829-3719737106419816993-n.jpg"
     }
   ],
   "about": {
