@@ -14,8 +14,8 @@
       "image": ""
     },
     {
-      "page": "software",
-      "title": "Software & App Development",
+      "page": "drawings",
+      "title": "Drawings",
       "image": ""
     },
     {
@@ -29,18 +29,13 @@
       "image": ""
     },
     {
-      "page": "games",
-      "title": "Games",
-      "image": ""
-    },
-    {
       "page": "handicraft",
       "title": "Handicraft",
       "image": ""
     },
     {
-      "page": "drawings",
-      "title": "Drawings",
+      "page": "software",
+      "title": "Software & App Development",
       "image": ""
     }
   ],
