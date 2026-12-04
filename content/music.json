@@ -3,7 +3,7 @@
   "accent": "Music",
   "intro": "Tracks, sound experiments and the gear behind them.\nTurn it up.",
   "cta": "About my music",
-  "banner": "/images/music/banner.jpg",
+  "banner": "",
   "icon": "music",
   "categories": [
     "Compositions",
@@ -26,7 +26,7 @@
       "cat": "Gear",
       "tool": "Turntable",
       "date": "2026-09-25",
-      "img": "/images/music/vinyl-corner.jpg"
+      "img": ""
     },
     {
       "title": "Sound FX Pack",

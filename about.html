@@ -27,6 +27,8 @@
 .me h1{font:700 clamp(36px,4.4vw,60px)/1.05 var(--hand);margin:0 0 12px}
 .me h1 span{color:var(--red2)}
 .me p{margin:0 0 18px;color:#d6d9df;max-width:52ch}
+.me.noimg{grid-template-columns:minmax(0,1fr);min-height:240px;background:radial-gradient(70% 120% at 85% 30%,rgba(217,36,27,.55),transparent 70%),radial-gradient(50% 80% at 98% 95%,rgba(255,140,60,.35),transparent 70%),#0d1016}
+.me.noimg .txt{padding:28px clamp(20px,4vw,48px)}
 @media(max-width:900px){.me{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.me .lh{width:100%;opacity:.3}}
 @media(max-width:600px){.me{grid-template-columns:1fr}.me .portrait{height:260px;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}.me .portrait img{object-position:30% 20%}.me .txt{padding:4px 20px 22px}}
 </style>
@@ -128,7 +130,8 @@
 
     // banner
     if (b.background) $('aboutBg').style.backgroundImage = `url('${src(b.background)}')`;
-    if (b.image) $('aboutImg').src = src(b.image); else $('aboutImg').remove();
+    if (b.image) $('aboutImg').src = src(b.image);
+    else { $('aboutImg').parentElement.remove(); document.querySelector('.me').classList.add('noimg'); }   // no portrait: text on the left, coloured background
     $('aboutTxt').innerHTML = `
       <h1>${PV.titleHTML(b.title, b.accent)}</h1>
       <p>${fmt(b.text)}</p>

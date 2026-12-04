@@ -11,37 +11,37 @@
     {
       "page": "modeling",
       "title": "3D Modeling & Printing",
-      "image": "/images/home/tile-3d.jpg"
+      "image": ""
     },
     {
       "page": "software",
       "title": "Software & App Development",
-      "image": "/images/home/tile-software.jpg"
+      "image": ""
     },
     {
       "page": "photography",
       "title": "Photography & Graphics",
-      "image": "/images/home/tile-photo.jpg"
+      "image": ""
     },
     {
       "page": "music",
       "title": "Music",
-      "image": "/images/home/tile-music.jpg"
+      "image": ""
     },
     {
       "page": "games",
       "title": "Games",
-      "image": "/images/home/tile-games.jpg"
+      "image": ""
     },
     {
       "page": "handicraft",
       "title": "Handicraft",
-      "image": "/images/home/tile-handicraft.jpg"
+      "image": ""
     },
     {
       "page": "drawings",
       "title": "Drawings",
-      "image": "/images/home/tile-drawings.jpg"
+      "image": ""
     }
   ],
   "quote": "Create\nExplore\nEnjoy!",
@@ -49,13 +49,13 @@
     {
       "title": "New 3D project – Medieval House",
       "date": "2026-11-29",
-      "image": "/images/home/news-house.jpg",
+      "image": "",
       "link": "3d-modeling.html"
     },
     {
       "title": "FileRaptor 1.0 – Ready for testing",
       "date": "2026-11-20",
-      "image": "/images/home/news-folder.jpg",
+      "image": "",
       "link": "software.html"
     }
   ]

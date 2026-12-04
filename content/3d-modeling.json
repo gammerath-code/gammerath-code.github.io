@@ -21,7 +21,7 @@
       "tool": "C4D",
       "date": "2026-10-10",
       "views": 1200,
-      "img": "/images/3d-modeling/modern-house.jpg"
+      "img": ""
     },
     {
       "title": "Robot Buddy",
@@ -30,7 +30,7 @@
       "tool": "C4D",
       "date": "2026-09-28",
       "views": 850,
-      "img": "/images/3d-modeling/robot-buddy.jpg"
+      "img": ""
     },
     {
       "title": "Viking Longship",
@@ -39,7 +39,7 @@
       "tool": "Blender",
       "date": "2026-09-15",
       "views": 1100,
-      "img": "/images/3d-modeling/viking-longship.jpg"
+      "img": ""
     },
     {
       "title": "Classical Bust",
@@ -48,7 +48,7 @@
       "tool": "C4D",
       "date": "2026-08-30",
       "views": 930,
-      "img": "/images/3d-modeling/classical-bust.jpg"
+      "img": ""
     },
     {
       "title": "Living Room",
@@ -57,7 +57,7 @@
       "tool": "Blender",
       "date": "2026-08-12",
       "views": 1400,
-      "img": "/images/3d-modeling/living-room.jpg"
+      "img": ""
     },
     {
       "title": "VW Bus",
@@ -66,7 +66,7 @@
       "tool": "C4D",
       "date": "2026-07-25",
       "views": 1700,
-      "img": "/images/3d-modeling/vw-bus.jpg"
+      "img": ""
     },
     {
       "title": "Fantasy Castle",
@@ -75,7 +75,7 @@
       "tool": "Blender",
       "date": "2026-07-10",
       "views": 1300,
-      "img": "/images/3d-modeling/fantasy-castle.jpg"
+      "img": ""
     },
     {
       "title": "Lifebuoy",
@@ -84,7 +84,7 @@
       "tool": "C4D",
       "date": "2026-06-18",
       "views": 740,
-      "img": "/images/3d-modeling/lifebuoy.jpg"
+      "img": ""
     }
   ],
   "about": {
@@ -114,7 +114,7 @@
     }
   ],
   "panelImg": {
-    "src": "/images/3d-modeling/teapot.jpg",
+    "src": "",
     "alt": "Wireframe render of a teapot"
   },
   "sampleNote": "Project titles, dates and view counts are sample content taken from the mockup.",

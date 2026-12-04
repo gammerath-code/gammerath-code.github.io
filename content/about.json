@@ -4,8 +4,8 @@
     "accent": "About",
     "text": "I'm **Per Gammerath** – a creative soul, graphic designer, 3D artist and DIY enthusiast, living on Bornholm in Denmark.",
     "button": "See what I do",
-    "image": "/images/about/portrait.jpg",
-    "background": "/images/about/lighthouse.jpg"
+    "image": "",
+    "background": ""
   },
   "story": {
     "title": "My story",
@@ -19,7 +19,7 @@
       {
         "page": "modeling",
         "text": "Models, renders and 3D printing",
-        "image": "/images/about/3d-modeling.jpg"
+        "image": ""
       },
       {
         "page": "animation",
@@ -29,32 +29,32 @@
       {
         "page": "software",
         "text": "Apps and tools I have built",
-        "image": "/images/about/software.jpg"
+        "image": ""
       },
       {
         "page": "photography",
         "text": "Photos and graphic design",
-        "image": "/images/about/photography.jpg"
+        "image": ""
       },
       {
         "page": "music",
         "text": "Tracks, sounds and records",
-        "image": "/images/about/music.jpg"
+        "image": ""
       },
       {
         "page": "games",
         "text": "Prototypes and favourite games",
-        "image": "/images/about/games.jpg"
+        "image": ""
       },
       {
         "page": "handicraft",
         "text": "Woodwork and DIY builds",
-        "image": "/images/about/handicraft.jpg"
+        "image": ""
       },
       {
         "page": "drawings",
         "text": "Pencil, ink and digital sketches",
-        "image": "/images/about/drawings.jpg"
+        "image": ""
       }
     ]
   },

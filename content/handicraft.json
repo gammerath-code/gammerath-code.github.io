@@ -3,7 +3,7 @@
   "accent": "Handicraft",
   "intro": "Woodwork, restorations and things made by hand.\nSawdust included.",
   "cta": "About my handicraft",
-  "banner": "/images/handicraft/banner.jpg",
+  "banner": "",
   "icon": "tool",
   "categories": [
     "Woodwork",
@@ -19,7 +19,7 @@
       "cat": "Restoration",
       "tool": "Hand tools",
       "date": "2026-10-30",
-      "img": "/images/handicraft/restored-hand-plane.jpg"
+      "img": ""
     },
     {
       "title": "Oak Wall Shelf",

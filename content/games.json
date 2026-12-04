@@ -3,7 +3,7 @@
   "accent": "Games",
   "intro": "Game prototypes, levels and the games I love.\nBuilt with my own 3D models.",
   "cta": "About my games",
-  "banner": "/images/games/banner.jpg",
+  "banner": "",
   "icon": "game",
   "categories": [
     "Game Dev",
@@ -19,7 +19,7 @@
       "cat": "Game Dev",
       "tool": "Godot",
       "date": "2026-11-01",
-      "img": "/images/games/castle-escape.jpg"
+      "img": ""
     },
     {
       "title": "Viking Raid Level",
@@ -27,7 +27,7 @@
       "cat": "Game Dev",
       "tool": "Unity",
       "date": "2026-09-19",
-      "img": "/images/games/viking-raid-level.jpg"
+      "img": ""
     },
     {
       "title": "Retro Favourites",
@@ -42,7 +42,7 @@
       "cat": "Others",
       "tool": "Setup",
       "date": "2026-05-15",
-      "img": "/images/games/gaming-corner.jpg"
+      "img": ""
     }
   ],
   "about": {

@@ -3,7 +3,7 @@
   "accent": "Photography",
   "intro": "Photos from Bornholm and beyond, plus graphic design work.\nLight, coast and details.",
   "cta": "About my photography",
-  "banner": "/images/photography/banner.jpg",
+  "banner": "",
   "icon": "camera",
   "categories": [
     "Landscape",
@@ -19,7 +19,7 @@
       "cat": "Landscape",
       "tool": "Camera",
       "date": "2026-10-21",
-      "img": "/images/photography/sunset-at-the-coast.jpg"
+      "img": ""
     },
     {
       "title": "Lighthouse at Dusk",
@@ -27,7 +27,7 @@
       "cat": "Landscape",
       "tool": "Camera",
       "date": "2026-09-03",
-      "img": "/images/photography/lighthouse-at-dusk.jpg"
+      "img": ""
     },
     {
       "title": "Morning Dew",

@@ -3,7 +3,7 @@
   "accent": "Drawings",
   "intro": "Pencil, ink and digital drawings.\nWhere most of my ideas start.",
   "cta": "About my drawings",
-  "banner": "/images/drawings/banner.jpg",
+  "banner": "",
   "icon": "pen",
   "categories": [
     "Pencil",
@@ -19,7 +19,7 @@
       "cat": "Portraits",
       "tool": "Pencil",
       "date": "2026-11-08",
-      "img": "/images/drawings/portrait-study.jpg"
+      "img": ""
     },
     {
       "title": "Lighthouse Sketch",
