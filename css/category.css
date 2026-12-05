@@ -75,7 +75,7 @@ dialog.detail::backdrop{background:rgba(5,6,10,.75);backdrop-filter:blur(4px)}
 .detail .tag{display:inline-block;font-size:12px;font-weight:600;color:#fff;background:var(--red);border-radius:999px;padding:3px 10px;margin-bottom:10px}
 .detail p{margin:0 0 12px;color:var(--muted)}
 .detail .meta{padding:0}
-.detail .x{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.55);color:#fff}
+.detail .x{position:absolute;z-index:2;top:10px;right:10px;background:rgba(0,0,0,.55);color:#fff}
 
 /* placeholder art when a project or banner has no image yet */
 .ph{position:absolute;inset:0;display:grid;place-items:center;background:
@@ -85,6 +85,15 @@ dialog.detail::backdrop{background:rgba(5,6,10,.75);backdrop-filter:blur(4px)}
 .card .pic .ph{z-index:0}
 .cards.list .pic{position:relative;min-height:110px}
 .detail .ph{position:relative;aspect-ratio:16/9;width:100%}
+/* YouTube projects: play button on the card, player in the popup */
+.card .play{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);z-index:1;width:54px;height:54px;border-radius:50%;background:rgba(217,36,27,.92);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.5);transition:transform .2s}
+.card .play svg{width:24px;height:24px;fill:#fff;margin-left:3px}
+.card:hover .play{transform:translate(-50%,-50%) scale(1.1)}
+.cards.list .card .play{top:50%;width:40px;height:40px}.cards.list .card .play svg{width:18px;height:18px}
+.detail .yt{width:100%;aspect-ratio:16/9;max-height:75vh}
+.detail .yt iframe{width:100%;height:100%;border:0;display:block}
+.detail .yt-link{margin:12px 0 0}.detail .yt-link:empty{display:none}
+.detail .yt-link a{display:inline-flex;align-items:center;gap:8px;color:var(--red2);font-weight:600}
 .banner.noimg .bg{background:radial-gradient(70% 120% at 80% 30%,rgba(217,36,27,.55),transparent 70%),radial-gradient(50% 80% at 95% 90%,rgba(255,140,60,.35),transparent 70%);-webkit-mask-image:none;mask-image:none;width:100%}
 .banner .big{position:absolute;right:6%;top:50%;transform:translateY(-50%) rotate(-8deg);width:190px;height:190px;stroke-width:1;color:rgba(255,255,255,.22)}
 @media(max-width:600px){.banner .big{top:30px;transform:rotate(-8deg);width:120px;height:120px}}

@@ -13,7 +13,9 @@
      banner               banner picture (leave empty for a drawn banner)
      icon                 icon name from js/site.js
      categories           filter buttons ("All" is added automatically)
-     projects             [{title, desc, cat, tool, date:'YYYY-MM-DD', views, img}]  views + img optional
+     projects             [{title, desc, cat, tool, date:'YYYY-MM-DD', views, img, video}]
+                          views, img, video optional; video = a YouTube link: the card gets a
+                          play button and the popup plays the video
      about                {title, text}
      tools                [{name, img, icon}]  img = real logo, else the line icon
      panelImg             {src, alt}  optional picture at the bottom of the panel
@@ -37,9 +39,14 @@
   const hasNum = v => v !== '' && v != null && !isNaN(v);
   const hasViews = P.projects.some(p => hasNum(p.views));
   const titleHTML = PV.titleHTML(P.title, P.accent);
-  const art = (p, i) => p.img
-    ? `<img src="${esc(PV.src(p.img))}" alt="" loading="lazy">`
-    : `<div class="ph" style="--h:${HUES[i % HUES.length]}">${icon(P.icon)}</div>`;
+  // YouTube: accepts youtube.com/watch?v=…, youtu.be/…, /shorts/…, /embed/…, /live/…
+  const ytId = u => { const m = String(u || '').match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/|v\/))([\w-]{11})/); return m ? m[1] : ''; };
+  const ytStart = u => { const m = String(u || '').match(/[?&#]t=(\d+)/); return m ? m[1] : ''; };
+  const picOf = p => p.img ? PV.src(p.img) : ytId(p.video) ? `https://i.ytimg.com/vi/${ytId(p.video)}/hqdefault.jpg` : '';
+  const art = (p, i) => (picOf(p)
+    ? `<img src="${esc(picOf(p))}" alt="" loading="lazy">`
+    : `<div class="ph" style="--h:${HUES[i % HUES.length]}">${icon(P.icon)}</div>`)
+    + (ytId(p.video) ? `<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>` : '');
 
   document.getElementById('page').outerHTML = `
   <div class="wrap wide layout">
@@ -100,6 +107,7 @@
       <h2 id="dTitle"></h2>
       <p id="dDesc"></p>
       <div class="meta" id="dMeta"></div>
+      <p class="yt-link" id="dYt"></p>
     </div>
   </dialog>`;
 
@@ -134,7 +142,7 @@
     const cards = $('cards');
     cards.classList.toggle('list', state.view === 'list');
     cards.innerHTML = shown.length ? shown.map((p, i) => `
-      <button class="card" data-i="${i}" aria-label="Open ${esc(p.title)}">
+      <button class="card" data-i="${i}" aria-label="${ytId(p.video) ? 'Play' : 'Open'} ${esc(p.title)}">
         <div class="pic">${art(p, indexOf(p))}</div>
         <div class="body">
           <div class="txt"><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p></div>
@@ -178,12 +186,17 @@
   $('cards').addEventListener('click', e => {
     const c = e.target.closest('.card'); if (!c) return;
     const p = shown[Number(c.dataset.i)];
-    $('dArt').innerHTML = p.img ? `<img src="${esc(PV.src(p.img))}" alt="${esc(p.title)}">` : art(p, indexOf(p));
+    const vid = ytId(p.video);
+    $('dArt').innerHTML = vid
+      ? `<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${vid}?autoplay=1&rel=0${ytStart(p.video) ? '&start=' + ytStart(p.video) : ''}" title="${esc(p.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`
+      : p.img ? `<img src="${esc(PV.src(p.img))}" alt="${esc(p.title)}">` : art(p, indexOf(p));
+    $('dYt').innerHTML = vid ? `<a href="https://www.youtube.com/watch?v=${vid}" target="_blank" rel="noopener">${icon('youtube')}Watch on YouTube</a>` : '';
     $('dCat').textContent = p.cat; $('dTitle').textContent = p.title; $('dDesc').textContent = p.desc;
     $('dMeta').innerHTML = metaHTML(p);
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
   });
   $('dClose').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('close', () => { $('dArt').innerHTML = ''; });   // stops the video when the popup closes
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 
   /* ---- add this page's projects to the header search ---- */

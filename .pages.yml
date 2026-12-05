@@ -475,7 +475,12 @@ content:
       type: image
       options:
         media: images
-      description: Leave empty for a coloured placeholder.
+      description: Leave empty for a coloured placeholder (or the video's own thumbnail if it has a YouTube link).
+    - name: video
+      label: YouTube link
+      type: string
+      description: Optional. Paste the video's address, e.g. https://www.youtube.com/watch?v=… or https://youtu.be/… – the
+        card gets a play button and the popup plays the video.
     list:
       collapsible:
         collapsed: true
