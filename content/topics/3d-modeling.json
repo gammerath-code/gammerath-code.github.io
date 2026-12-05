@@ -23,8 +23,8 @@
       "img": "/images/796940818-10164886671802829-8117810168135355035-n.jpg"
     },
     {
-      "title": "Robot Buddy",
-      "desc": "A friendly little robot with steampunk details.",
+      "title": "Watch",
+      "desc": "Another watch modeling practise",
       "cat": "Objects",
       "tool": "C4D",
       "date": "",
@@ -50,19 +50,13 @@
       "icon": "box"
     },
     {
-      "name": "Blender",
-      "img": "/images/icons/blender.jpg",
+      "name": "Affinity",
       "icon": "layers"
     },
     {
       "name": "SketchUp",
       "img": "/images/icons/sketchup.jpg",
       "icon": "home"
-    },
-    {
-      "name": "FreeCAD",
-      "img": "/images/icons/freecad.jpg",
-      "icon": "cpu"
     }
   ],
   "panelImg": {
