@@ -60,18 +60,13 @@
   },
   "tools": [
     {
-      "name": "Blender",
-      "img": "/images/icons/blender.jpg",
-      "icon": "layers"
-    },
-    {
       "name": "Cinema 4D",
       "img": "/images/icons/cinema4d.jpg",
       "icon": "box"
     },
     {
-      "name": "After Effects",
-      "icon": "film"
+      "name": "Affinity",
+      "icon": "image"
     }
   ],
   "panelImg": {},
