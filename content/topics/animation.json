@@ -13,12 +13,13 @@
   ],
   "projects": [
     {
-      "title": "Example",
-      "desc": "Example",
-      "cat": "Others",
-      "tool": "Made with",
-      "date": "",
-      "img": ""
+      "title": "Watch",
+      "desc": "Modeling practice",
+      "cat": "Motion Graphics",
+      "tool": "C4D",
+      "date": "2018-04-18",
+      "img": "",
+      "video": "https://youtu.be/EDmbAh-7smY"
     }
   ],
   "about": {
