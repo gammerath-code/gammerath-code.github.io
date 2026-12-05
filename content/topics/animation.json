@@ -68,6 +68,11 @@
       "name": "Affinity",
       "img": "/images/icons/affinity-studio-icon.png",
       "icon": "image"
+    },
+    {
+      "name": "DaVinci Resolve",
+      "img": "/images/icons/davinci-resolve-logo-square.png",
+      "icon": "pen"
     }
   ],
   "panelImg": {},
