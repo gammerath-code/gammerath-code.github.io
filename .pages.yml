@@ -44,7 +44,8 @@ content:
     - name: text
       label: Text
       type: text
-      description: Put **double stars** around words to make them bold. Press Enter for a new line.
+      description: Put **double stars** around words to make them bold. Press Enter for a new line. Web addresses (https://…)
+        become links automatically; for your own link text write [link text](https://…).
     - name: button
       label: Button text
       type: string
@@ -105,7 +106,8 @@ content:
     - name: text
       label: Text
       type: text
-      description: Put **double stars** around words to make them bold. Press Enter for a new line.
+      description: Put **double stars** around words to make them bold. Press Enter for a new line. Web addresses (https://…)
+        become links automatically; for your own link text write [link text](https://…).
     - name: button
       label: Button text
       type: string
@@ -133,7 +135,7 @@ content:
       label: Story
       type: text
       description: Leave an empty line between paragraphs. Put **double stars** around words to make them bold. Press Enter
-        for a new line.
+        for a new line. Web addresses (https://…) become links automatically; for your own link text write [link text](https://…).
     - name: quote
       label: Quote
       type: text
@@ -347,7 +349,8 @@ content:
   - name: intro
     label: Intro text
     type: text
-    description: Put **double stars** around words to make them bold. Press Enter for a new line.
+    description: Put **double stars** around words to make them bold. Press Enter for a new line. Web addresses (https://…)
+      become links automatically; for your own link text write [link text](https://…).
   - name: cta
     label: Banner button text
     type: string
@@ -426,6 +429,8 @@ content:
     - name: desc
       label: Short description
       type: text
+      description: Put **double stars** around words to make them bold. Press Enter for a new line. Web addresses (https://…)
+        become links automatically; for your own link text write [link text](https://…).
     - name: cat
       label: Category
       type: string
@@ -477,7 +482,8 @@ content:
     - name: text
       label: Text
       type: text
-      description: Put **double stars** around words to make them bold. Press Enter for a new line.
+      description: Put **double stars** around words to make them bold. Press Enter for a new line. Web addresses (https://…)
+        become links automatically; for your own link text write [link text](https://…).
   - name: tools
     label: My tools
     type: object

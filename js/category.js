@@ -196,7 +196,7 @@
     $('dYt').innerHTML = vid ? `<a href="https://www.youtube.com/watch?v=${vid}" target="_blank" rel="noopener">${icon('youtube')}Watch on YouTube</a>` : '';
     const ext = /^(https?:\/\/|mailto:)/i.test(p.link || '') ? p.link : '';   // only real web/mail addresses
     $('dLink').innerHTML = ext ? `<a class="btn" href="${esc(ext)}" target="_blank" rel="noopener">${esc(p.linkText || 'Visit website')} ${icon('arrow')}</a>` : '';
-    $('dCat').textContent = p.cat; $('dTitle').textContent = p.title; $('dDesc').textContent = p.desc;
+    $('dCat').textContent = p.cat || ''; $('dCat').hidden = !p.cat; $('dTitle').textContent = p.title || ''; $('dDesc').innerHTML = PV.fmt(p.desc);
     $('dMeta').innerHTML = metaHTML(p);
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
   }

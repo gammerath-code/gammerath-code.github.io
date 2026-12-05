@@ -68,7 +68,7 @@
   };
 
   /* ---- helpers shared with page scripts (window.PV) ---- */
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const icon = (n, cls = '') => `<svg class="ico ${cls}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
   const fmtDate = d => { const [y,m,day] = d.split('-').map(Number); return new Date(y, m - 1, day).toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'}); };
   let toastTimer;
@@ -80,7 +80,13 @@
   };
   /* content helpers */
   const src = p => p ? String(p).replace(/^\/+/, '') : '';              // image paths: always relative to the site
-  const fmt = t => esc(t || '').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');  // **bold** + line breaks
+  // text formatting: **bold**, line breaks, [link text](https://…) and plain web addresses become links
+  const A = (href, text) => `<a class="tlink" href="${href}" target="_blank" rel="noopener">${text}</a>`;
+  const fmt = t => esc(t)
+    .replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g, (m, text, href) => A(href, text))
+    .replace(/(^|[\s(])(https?:\/\/[^\s<]+?)([.,!?;:)]*)(?=\s|$|<)/g, (m, pre, href, tail) => pre + A(href, href.replace(/^https?:\/\/(www\.)?/, '')) + tail)
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\n/g, '<br>');
   const paras = t => String(t || '').split(/\n\s*\n/).filter(x => x.trim()).map(x => `<p>${fmt(x.trim())}</p>`).join('');
   const titleHTML = (title, accent, underline) => {                   // red accent word + optional underlined word
     let h = esc(title || '');
