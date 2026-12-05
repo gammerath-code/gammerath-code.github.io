@@ -1,7 +1,7 @@
 {
   "title": "Music & Sound",
   "accent": "Music",
-  "intro": "Tracks, sound experiments and the gear behind them.\nTurn it up.",
+  "intro": "Tracks, music videos, sound experiments and the gear behind them.\nTurn it up.",
   "cta": "About my music",
   "banner": "",
   "icon": "music",
@@ -14,11 +14,19 @@
   ],
   "projects": [
     {
-      "title": "Northern Lights",
-      "desc": "A calm synth piece.",
-      "cat": "Compositions",
-      "tool": "Ableton Live",
-      "date": "2026-11-12"
+      "title": "I morgen er der også en dag",
+      "desc": "A cover by Andreas Odbjerg",
+      "cat": "Covers",
+      "tool": "Logic Pro",
+      "date": "2022-05-31",
+      "video": "https://youtu.be/LG_8p3Kz9SE"
+    },
+    {
+      "title": "Eye in the sky",
+      "cat": "Covers",
+      "tool": "Logic Pro",
+      "date": "2022-07-07",
+      "video": "https://youtu.be/5CdIPwvrPu8"
     }
   ],
   "about": {
