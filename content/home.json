@@ -39,13 +39,5 @@
       "image": "/images/filreatpr.jpg"
     }
   ],
-  "quote": "Create\nExplore\nEnjoy!",
-  "news": [
-    {
-      "title": "FileRaptor 1.1.0 – Ready for testing",
-      "date": "2026-12-01",
-      "image": "/images/slice1-2.png",
-      "link": "content/topics/software.json"
-    }
-  ]
+  "quote": "Create\nExplore\nEnjoy!"
 }

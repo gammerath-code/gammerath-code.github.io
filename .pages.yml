@@ -84,37 +84,8 @@ content:
   - name: quote
     label: Quote (top right)
     type: text
-    description: Press Enter for a new line.
-  - name: news
-    label: Latest news
-    type: object
-    fields:
-    - name: title
-      label: Headline
-      type: string
-    - name: date
-      label: Date
-      type: date
-      options:
-        format: yyyy-MM-dd
-    - name: image
-      label: Picture
-      type: image
-      options:
-        media: images
-    - name: link
-      label: Opens page
-      type: reference
-      options:
-        collection: topics
-        label: '{fields.title}'
-        search: title
-      description: Optional.
-    list:
-      collapsible:
-        collapsed: true
-        summary: '{title}'
-    description: Newest news is shown first.
+    description: Press Enter for a new line. Latest News below it is filled automatically with the 7 newest projects (by date)
+      from the pages in the menu.
 - name: about
   label: About page
   type: file

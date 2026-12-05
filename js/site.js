@@ -106,8 +106,16 @@
 
   const searchItems = [{title:'Home', href:'index.html', icon:'home'}, {title:'About me', href:'about.html', icon:'user'}];
   menu.then(list => searchItems.push(...list.map(m => ({title:m.label, href:m.href, icon:m.icon}))));
+  // projects: a link to one project is topic.html?page=NAME#project-KEY (KEY made from its title)
+  const projectKey = t => String(t || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9æøå]+/g, '-').replace(/^-+|-+$/g, '');
+  const projectHref = (page, title) => `${pageHref(page)}#project-${encodeURIComponent(projectKey(title))}`;
+  // YouTube links: youtube.com/watch?v=…, youtu.be/…, /shorts/…, /embed/…, /live/…
+  const ytId = u => { const m = String(u || '').match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/|v\/))([\w-]{11})/); return m ? m[1] : ''; };
+  const ytThumb = u => ytId(u) ? `https://i.ytimg.com/vi/${ytId(u)}/hqdefault.jpg` : '';
+
   window.PV = { esc, icon, fmtDate, toast, src, url, fmt, paras, titleHTML, load, loadFailed, siteData,
-                slugOf, pageHref, menu, menuFor, addSearch: items => searchItems.push(...items) };
+                slugOf, pageHref, menu, menuFor, projectKey, projectHref, ytId, ytThumb,
+                addSearch: items => searchItems.push(...items) };
 
   /* ---- inject icon sprite ---- */
   const sprite = document.createElementNS('http://www.w3.org/2000/svg', 'svg');

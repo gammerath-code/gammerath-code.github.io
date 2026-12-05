@@ -24,7 +24,7 @@
 </style>
 <div class="wrap wide layout">
 <main class="content" id="home">
-  <!-- Texts, tiles, news and pictures for this page are in content/home.json -->
+  <!-- Texts, tiles and pictures for this page are in content/home.json. Latest News is built from the newest projects on the topic pages. -->
   <section class="banner home" aria-label="Welcome">
     <div class="bg" id="homeBg" role="img" aria-label="Per Gammerath"></div>
     <div class="txt" id="homeTxt"></div>
@@ -96,11 +96,21 @@
 
     $('quote').innerHTML = `“${fmt(C.quote)}”`;
 
-    const news = (C.news || []).slice().sort((x, y) => String(y.date || '').localeCompare(String(x.date || '')));
-    $('newsList').innerHTML = news.map(n => `
-      <li><a href="${esc(n.link ? pageHref(n.link) : '#')}">${n.image ? `<img class="thumb" src="${esc(src(n.image))}" alt="">` : ''}
-        <span><b>${esc(n.title)}</b>${n.date ? `<time datetime="${esc(n.date)}">${esc(fmtDate(n.date))}</time>` : ''}</span></a></li>`).join('');
-    PV.addSearch(news.map(n => ({title:n.title, href:n.link ? pageHref(n.link) : 'index.html', icon:'arrow'})));
+    // Latest News: the 7 newest dated projects from all pages in the menu
+    Promise.all(menu.map(m => PV.load(`content/topics/${m.slug}.json`).then(d => ({m, d})).catch(() => null))).then(pages => {
+      const news = [];
+      pages.filter(Boolean).forEach(({m, d}) => (d.projects || []).forEach(p => {
+        if (p && p.title && /^\d{4}-\d{2}-\d{2}/.test(p.date || ''))
+          news.push({title: p.title, date: p.date, page: m.label, href: PV.projectHref(m.slug, p.title),
+                     pic: p.img || PV.ytThumb(p.video) || d.banner || ''});
+      }));
+      news.sort((x, y) => y.date.localeCompare(x.date));
+      const top = news.slice(0, 7);
+      $('newsList').innerHTML = top.length ? top.map(n => `
+        <li><a href="${esc(n.href)}">${n.pic ? `<img class="thumb" src="${esc(src(n.pic))}" alt="" loading="lazy">` : ''}
+          <span><b>${esc(n.title)}</b><time datetime="${esc(n.date)}">${esc(n.page)} · ${esc(fmtDate(n.date))}</time></span></a></li>`).join('')
+        : '<li><p>No news yet.</p></li>';
+    });
   }).catch(err => PV.loadFailed($('homeTxt'), err));
 }
 </script>

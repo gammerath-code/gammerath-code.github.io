@@ -40,9 +40,9 @@
   const hasViews = P.projects.some(p => hasNum(p.views));
   const titleHTML = PV.titleHTML(P.title, P.accent);
   // YouTube: accepts youtube.com/watch?v=…, youtu.be/…, /shorts/…, /embed/…, /live/…
-  const ytId = u => { const m = String(u || '').match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/|v\/))([\w-]{11})/); return m ? m[1] : ''; };
+  const ytId = PV.ytId;
   const ytStart = u => { const m = String(u || '').match(/[?&#]t=(\d+)/); return m ? m[1] : ''; };
-  const picOf = p => p.img ? PV.src(p.img) : ytId(p.video) ? `https://i.ytimg.com/vi/${ytId(p.video)}/hqdefault.jpg` : '';
+  const picOf = p => p.img ? PV.src(p.img) : PV.ytThumb(p.video);
   const art = (p, i) => (picOf(p)
     ? `<img src="${esc(picOf(p))}" alt="" loading="lazy">`
     : `<div class="ph" style="--h:${HUES[i % HUES.length]}">${icon(P.icon)}</div>`)
@@ -184,8 +184,9 @@
   /* ---- detail popup ---- */
   const dlg = $('detail');
   $('cards').addEventListener('click', e => {
-    const c = e.target.closest('.card'); if (!c) return;
-    const p = shown[Number(c.dataset.i)];
+    const c = e.target.closest('.card'); if (c) openProject(shown[Number(c.dataset.i)]);
+  });
+  function openProject(p) {
     const vid = ytId(p.video);
     $('dArt').innerHTML = vid
       ? `<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${vid}?autoplay=1&rel=0${ytStart(p.video) ? '&start=' + ytStart(p.video) : ''}" title="${esc(p.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`
@@ -194,15 +195,25 @@
     $('dCat').textContent = p.cat; $('dTitle').textContent = p.title; $('dDesc').textContent = p.desc;
     $('dMeta').innerHTML = metaHTML(p);
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
-  });
+  }
   $('dClose').addEventListener('click', () => dlg.close());
   dlg.addEventListener('close', () => { $('dArt').innerHTML = ''; });   // stops the video when the popup closes
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 
   /* ---- add this page's projects to the header search ---- */
   const here = (location.pathname.split('/').pop() || 'topic.html') + location.search;
-  PV.addSearch(P.projects.map(p => ({title:p.title, href:`${here}#gallery`, icon:P.icon})));
+  PV.addSearch(P.projects.map(p => ({title:p.title, href:`${here.split('#')[0]}#project-${PV.projectKey(p.title)}`, icon:P.icon})));
 
   render();
+
+  /* ---- a link like topic.html?page=music#project-northern-lights opens that project ---- */
+  const openFromHash = () => {
+    const m = decodeURIComponent(location.hash).match(/^#project-(.+)$/); if (!m) return;
+    const p = P.projects.find(x => PV.projectKey(x.title) === m[1]);
+    if (p) openProject(p);
+  };
+  openFromHash();
+  window.addEventListener('hashchange', openFromHash);
+  dlg.addEventListener('close', () => { if (/^#project-/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); });
   }
 })();
