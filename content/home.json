@@ -42,15 +42,9 @@
   "quote": "Create\nExplore\nEnjoy!",
   "news": [
     {
-      "title": "New 3D project – Medieval House",
-      "date": "2026-11-29",
-      "image": "",
-      "link": "content/topics/3d-modeling.json"
-    },
-    {
-      "title": "FileRaptor 1.0 – Ready for testing",
-      "date": "2026-11-20",
-      "image": "",
+      "title": "FileRaptor 1.1.0 – Ready for testing",
+      "date": "2026-12-01",
+      "image": "/images/slice1-2.png",
       "link": "content/topics/software.json"
     }
   ]
