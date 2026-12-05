@@ -65,9 +65,11 @@
 
 .info .pic{border-radius:10px;border:1px solid rgba(80,150,255,.35);aspect-ratio:3/2;object-fit:cover;width:100%}
 
-dialog.detail{width:min(860px,calc(100vw - 24px));max-height:calc(100vh - 24px);padding:0;border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:auto}
+dialog.detail{width:min(1100px,calc(100vw - 24px));max-height:calc(100vh - 24px);padding:0;border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:auto}
 dialog.detail::backdrop{background:rgba(5,6,10,.75);backdrop-filter:blur(4px)}
-.detail img{width:100%;aspect-ratio:16/9;object-fit:cover}
+/* popup picture: always shown whole, whatever its shape; tall pictures fit the screen height */
+#dArt{background:#07090d;display:flex;justify-content:center}
+.detail #dArt img{display:block;width:auto;max-width:100%;height:auto;max-height:min(75vh,820px);object-fit:contain}
 .detail .d-body{padding:20px 24px 24px}
 .detail h2{margin:0 0 6px;font-size:26px}
 .detail .tag{display:inline-block;font-size:12px;font-weight:600;color:#fff;background:var(--red);border-radius:999px;padding:3px 10px;margin-bottom:10px}
@@ -82,7 +84,7 @@ dialog.detail::backdrop{background:rgba(5,6,10,.75);backdrop-filter:blur(4px)}
 .ph .ico{width:34%;height:34%;max-width:90px;stroke-width:1.2;color:rgba(255,255,255,.75)}
 .card .pic .ph{z-index:0}
 .cards.list .pic{position:relative;min-height:110px}
-.detail .ph{position:relative;aspect-ratio:16/9}
+.detail .ph{position:relative;aspect-ratio:16/9;width:100%}
 .banner.noimg .bg{background:radial-gradient(70% 120% at 80% 30%,rgba(217,36,27,.55),transparent 70%),radial-gradient(50% 80% at 95% 90%,rgba(255,140,60,.35),transparent 70%);-webkit-mask-image:none;mask-image:none;width:100%}
 .banner .big{position:absolute;right:6%;top:50%;transform:translateY(-50%) rotate(-8deg);width:190px;height:190px;stroke-width:1;color:rgba(255,255,255,.22)}
 @media(max-width:600px){.banner .big{top:30px;transform:rotate(-8deg);width:120px;height:120px}}
