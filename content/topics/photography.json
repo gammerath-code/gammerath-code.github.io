@@ -43,16 +43,13 @@
   },
   "tools": [
     {
-      "name": "Lightroom",
-      "icon": "aperture"
-    },
-    {
-      "name": "Photoshop",
-      "icon": "image"
-    },
-    {
-      "name": "Affinity Designer",
+      "name": "Affinity",
+      "img": "/images/icons/affinity-studio-icon.png",
       "icon": "feather"
+    },
+    {
+      "name": "Canon EOS 77D",
+      "icon": "camera"
     }
   ],
   "panelImg": {},
