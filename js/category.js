@@ -14,8 +14,9 @@
      icon                 icon name from js/site.js
      categories           filter buttons ("All" is added automatically)
      projects             [{title, desc, cat, tool, date:'YYYY-MM-DD', views, img, video}]
-                          views, img, video optional; video = a YouTube link: the card gets a
-                          play button and the popup plays the video
+                          views, img, video, link, linkText optional; video = a YouTube link: the card
+                          gets a play button and the popup plays the video; link + linkText = a button
+                          in the popup to another website (e.g. where to buy an app)
      about                {title, text}
      tools                [{name, img, icon}]  img = real logo, else the line icon
      panelImg             {src, alt}  optional picture at the bottom of the panel
@@ -108,6 +109,7 @@
       <p id="dDesc"></p>
       <div class="meta" id="dMeta"></div>
       <p class="yt-link" id="dYt"></p>
+      <p class="ext-link" id="dLink"></p>
     </div>
   </dialog>`;
 
@@ -192,6 +194,8 @@
       ? `<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${vid}?autoplay=1&rel=0${ytStart(p.video) ? '&start=' + ytStart(p.video) : ''}" title="${esc(p.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`
       : p.img ? `<img src="${esc(PV.src(p.img))}" alt="${esc(p.title)}">` : art(p, indexOf(p));
     $('dYt').innerHTML = vid ? `<a href="https://www.youtube.com/watch?v=${vid}" target="_blank" rel="noopener">${icon('youtube')}Watch on YouTube</a>` : '';
+    const ext = /^(https?:\/\/|mailto:)/i.test(p.link || '') ? p.link : '';   // only real web/mail addresses
+    $('dLink').innerHTML = ext ? `<a class="btn" href="${esc(ext)}" target="_blank" rel="noopener">${esc(p.linkText || 'Visit website')} ${icon('arrow')}</a>` : '';
     $('dCat').textContent = p.cat; $('dTitle').textContent = p.title; $('dDesc').textContent = p.desc;
     $('dMeta').innerHTML = metaHTML(p);
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');

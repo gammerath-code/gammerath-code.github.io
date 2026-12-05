@@ -454,6 +454,15 @@ content:
       type: string
       description: Optional. Paste the video's address, e.g. https://www.youtube.com/watch?v=… or https://youtu.be/… – the
         card gets a play button and the popup plays the video.
+    - name: link
+      label: Link
+      type: string
+      description: Optional. A full web address, e.g. https://… – shown as a button in the popup (for example where to buy
+        the app).
+    - name: linkText
+      label: Link text
+      type: string
+      description: The text on the button, e.g. "Buy FileRaptor". Leave empty for "Visit website".
     list:
       collapsible:
         collapsed: true
