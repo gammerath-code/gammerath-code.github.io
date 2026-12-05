@@ -70,15 +70,17 @@ content:
       label: Text on the tile
       type: string
     - name: image
-      label: Picture
+      label: Picture (only if the page has no banner)
       type: image
       options:
         media: images
+      description: Each tile shows the banner picture of the page it opens. This picture is used only when that page has no
+        banner.
     list:
       collapsible:
         collapsed: true
         summary: '{title}'
-    description: The icon on each tile is the one chosen for that page in Site settings → Menu.
+    description: Each tile shows its page's banner picture and the icon chosen for that page in Site settings → Menu.
   - name: quote
     label: Quote (top right)
     type: text

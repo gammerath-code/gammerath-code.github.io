@@ -82,13 +82,17 @@
 
     // each tile links to its page in the main menu; the icon comes from the menu too
     const HUES = [4, 215, 22, 350, 200, 12, 30];   // placeholder colours when a tile has no picture
-    $('tiles').innerHTML = (C.tiles || []).map((t, i) => {
-      const n = navFor(t.page);
-      return `<a class="tile${t.image ? '' : ' noimg'}" style="--h:${HUES[i % HUES.length]}" href="${esc(n.href || '#')}">
-        ${t.image ? `<img src="${esc(src(t.image))}" alt="" loading="lazy">` : ''}
+    // each tile shows its page's banner picture; the tile's own picture is only used when the page has no banner
+    const tiles = C.tiles || [];
+    Promise.all(tiles.map(t => t.page ? PV.load(t.page).then(d => d.banner || '').catch(() => '') : '')).then(banners => {
+    $('tiles').innerHTML = tiles.map((t, i) => {
+      const n = navFor(t.page), pic = banners[i] || t.image;
+      return `<a class="tile${pic ? '' : ' noimg'}" style="--h:${HUES[i % HUES.length]}" href="${esc(n.href || '#')}">
+        ${pic ? `<img src="${esc(src(pic))}" alt="" loading="lazy">` : ''}
         <div class="lbl">${icon(n.icon || 'arrow')}<span>${esc(t.title)}</span>${icon('arrow','go')}</div>
       </a>`;
     }).join('');
+    });
 
     $('quote').innerHTML = `“${fmt(C.quote)}”`;
 
