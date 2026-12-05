@@ -22,9 +22,20 @@
       "video": "https://youtu.be/EDmbAh-7smY"
     },
     {
+      "title": "Toyota Celica",
+      "desc": "I tried to model my car",
+      "cat": "Motion Graphics",
       "tool": "C4D",
       "date": "2018-06-04",
       "video": "https://youtu.be/aox4503x2T0"
+    },
+    {
+      "title": "Munkestenstyven",
+      "desc": "A short animation of a troll roaming the castle Hammershus on Bornholm",
+      "cat": "Motion Graphics",
+      "tool": "C4D",
+      "date": "2019-06-03",
+      "video": "https://youtu.be/iUCx9ujDaws"
     }
   ],
   "about": {
