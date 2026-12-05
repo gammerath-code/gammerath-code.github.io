@@ -60,17 +60,13 @@
   },
   "tools": [
     {
-      "name": "Ableton Live",
+      "name": "Logic Pro",
+      "img": "/images/icons/logicpro-icon.png",
       "icon": "sliders"
     },
     {
-      "name": "Audacity",
-      "img": "/images/icons/audacity.svg",
-      "icon": "mic"
-    },
-    {
-      "name": "MIDI Keyboard",
-      "icon": "music"
+      "name": "DaVinci Resolve",
+      "img": "/images/icons/davinci-resolve-logo-square.png"
     }
   ],
   "panelImg": {},
