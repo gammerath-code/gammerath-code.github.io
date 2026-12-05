@@ -23,10 +23,34 @@
     },
     {
       "title": "Eye in the sky",
+      "desc": "A cover by Alan Parsons Project",
       "cat": "Covers",
       "tool": "Logic Pro",
       "date": "2022-07-07",
       "video": "https://youtu.be/5CdIPwvrPu8"
+    },
+    {
+      "title": "Time",
+      "desc": "A cover by Alan Parsons Project",
+      "cat": "Covers",
+      "tool": "Logic Pro",
+      "date": "2022-10-24",
+      "video": "https://youtu.be/GbH9y-1S42A"
+    },
+    {
+      "title": "Don't cry daddy",
+      "desc": "A cover by Elvis Presley",
+      "cat": "Covers",
+      "date": "2023-04-17",
+      "video": "https://youtu.be/PIjYEy7LoNU"
+    },
+    {
+      "title": "Just a glance",
+      "desc": "Our own composition",
+      "cat": "Compositions",
+      "tool": "Logic Pro",
+      "date": "2024-12-23",
+      "video": "https://youtu.be/rDfTNAVXntQ"
     }
   ],
   "about": {
