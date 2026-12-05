@@ -11,17 +11,17 @@
     {
       "page": "content/topics/3d-modeling.json",
       "title": "3D Modeling & Printing",
-      "image": ""
+      "image": "/images/829147890-10164989629542829-1745085719004620511-n.jpg"
     },
     {
       "page": "content/topics/drawings.json",
       "title": "Drawings",
-      "image": ""
+      "image": "/images/468209516-10162002683692829-8522681887876800961-n.jpg"
     },
     {
       "page": "content/topics/photography.json",
       "title": "Photography & Graphics",
-      "image": ""
+      "image": "/images/52b45a51-9602-45b8-914d-62c54e891b4e-1.jpg"
     },
     {
       "page": "content/topics/music.json",
@@ -31,7 +31,7 @@
     {
       "page": "content/topics/handicraft.json",
       "title": "Handicraft",
-      "image": ""
+      "image": "/images/sk-rmbillede-2026-12-04-213524.jpg"
     },
     {
       "page": "content/topics/software.json",
