@@ -1,7 +1,7 @@
 {
   "title": "Drawings & Sketches",
   "accent": "Drawings",
-  "intro": "Pencil, ink and digital drawings.\nWhere most of my ideas start.",
+  "intro": "Pencil and digital drawings.\nWhere most of my ideas start.",
   "cta": "About my drawings",
   "banner": "/images/banner01.jpg",
   "icon": "pen",
@@ -46,12 +46,12 @@
       "icon": "pencil"
     },
     {
-      "name": "Fineliners",
+      "name": "Charcoal",
       "icon": "pen"
     },
     {
-      "name": "Krita",
-      "img": "/images/icons/krita.svg",
+      "name": "Affinity",
+      "img": "/images/icons/affinity-studio-icon.png",
       "icon": "feather"
     }
   ],
